@@ -210,3 +210,6 @@ sysinfo.txt
 # Python
 __pycache__/
 *.py[cod]
+
+# Trailer recording output (frames, mp4, cues, logs) from TrailerDirector
+/Trailer/

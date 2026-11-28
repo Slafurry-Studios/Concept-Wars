@@ -1,0 +1,350 @@
+/* Concept Wars - itch.io custom CSS
+   Paste into: Edit theme > CSS (custom CSS must be enabled on your account).
+   Palette matches the game UI: deep navy, cyan frame, gold accent. */
+
+@import url("https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Pixelify+Sans:wght@400;500;700&display=swap");
+
+:root {
+  --cw-bg: #050d16;
+  --cw-panel: #071724;
+  --cw-panel-2: #0b2233;
+  --cw-cyan: #19f0ff;
+  --cw-cyan-dim: #8fa9b5;
+  --cw-text: #e6f7ff;
+  --cw-gold: #ffd447;
+  --cw-red: #ff5a6e;
+  --cw-green: #6cff8a;
+}
+
+/* ---- page ---------------------------------------------------------------- */
+
+body,
+#wrapper {
+  background-color: var(--cw-bg);
+  background-image:
+    linear-gradient(rgba(25, 240, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(25, 240, 255, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.inner_column {
+  background: var(--cw-panel) !important;
+  color: var(--cw-text) !important;
+  border: 2px solid var(--cw-cyan);
+  box-shadow: 0 0 0 4px var(--cw-bg), 0 0 32px rgba(25, 240, 255, 0.25);
+  font-family: "Pixelify Sans", "Silkscreen", monospace;
+}
+
+/* Game frame */
+.game_frame,
+.embed_wrapper {
+  border: 2px solid var(--cw-cyan);
+  box-shadow: 0 0 24px rgba(25, 240, 255, 0.3);
+}
+
+/* ---- description --------------------------------------------------------- */
+
+.formatted_description {
+  color: var(--cw-text);
+  font-family: "Pixelify Sans", "Silkscreen", monospace;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.formatted_description h1 {
+  font-family: "Silkscreen", monospace;
+  font-weight: 700;
+  font-size: 46px;
+  letter-spacing: 4px;
+  text-align: center;
+  color: var(--cw-cyan);
+  text-shadow: 0 0 12px rgba(25, 240, 255, 0.55), 3px 3px 0 #003b44;
+  margin: 8px 0 4px;
+}
+
+.formatted_description h1 + p {
+  text-align: center;
+  color: var(--cw-gold);
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.formatted_description h2 {
+  font-family: "Silkscreen", monospace;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 2px;
+  color: var(--cw-cyan);
+  margin: 32px 0 12px;
+  padding: 6px 12px;
+  background: var(--cw-panel-2);
+  border-left: 6px solid var(--cw-cyan);
+}
+
+.formatted_description strong {
+  color: #ffffff;
+}
+
+.formatted_description em {
+  color: var(--cw-gold);
+  font-style: normal;
+}
+
+.formatted_description a {
+  color: var(--cw-cyan);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--cw-cyan);
+}
+
+.formatted_description a:hover {
+  color: var(--cw-gold);
+  border-bottom-color: var(--cw-gold);
+}
+
+.formatted_description hr {
+  border: 0;
+  height: 2px;
+  margin: 28px 0;
+  background: linear-gradient(90deg, transparent, var(--cw-cyan), transparent);
+}
+
+/* Lists: square cyan markers */
+.formatted_description ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.formatted_description ul li {
+  position: relative;
+  padding-left: 22px;
+  margin: 8px 0;
+}
+
+.formatted_description ul li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0.6em;
+  width: 8px;
+  height: 8px;
+  background: var(--cw-cyan);
+  box-shadow: 0 0 6px var(--cw-cyan);
+}
+
+/* Tables: hierarchy and controls */
+.formatted_description table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  background: var(--cw-panel-2);
+  border: 2px solid var(--cw-cyan);
+}
+
+.formatted_description th {
+  font-family: "Silkscreen", monospace;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-align: left;
+  color: var(--cw-bg);
+  background: var(--cw-cyan);
+  padding: 8px 12px;
+}
+
+.formatted_description td {
+  padding: 8px 12px;
+  border-top: 1px solid rgba(25, 240, 255, 0.2);
+}
+
+.formatted_description tr:nth-child(even) td {
+  background: rgba(25, 240, 255, 0.04);
+}
+
+/* Hierarchy table: strong column green, weak column red */
+.formatted_description td:first-child {
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.formatted_description table:first-of-type td:nth-child(2) {
+  color: var(--cw-green);
+}
+
+.formatted_description table:first-of-type td:nth-child(3) {
+  color: var(--cw-red);
+}
+
+/* Hierarchy icons in the table */
+.formatted_description td img {
+  width: auto;
+  height: 32px;
+  image-rendering: pixelated;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+/* Roster table (second table): portrait on top, name and concept below */
+.formatted_description table:nth-of-type(2) td {
+  vertical-align: middle;
+}
+
+.formatted_description table:nth-of-type(2) td:first-child {
+  width: 150px;
+  text-align: center;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--cw-cyan-dim);
+}
+
+.formatted_description table:nth-of-type(2) td:first-child strong {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 18px;
+  color: #ffffff;
+}
+
+.formatted_description table:nth-of-type(2) td:first-child img {
+  display: block;
+  width: 96px;
+  height: auto;
+  aspect-ratio: 212 / 320;
+  margin: 0 auto;
+  border: 2px solid #00faff;
+  background: var(--cw-panel);
+}
+
+.formatted_description table:nth-of-type(2) td:nth-child(4) {
+  color: var(--cw-gold);
+}
+
+.formatted_description table:nth-of-type(2) td:nth-child(5) {
+  color: var(--cw-cyan);
+}
+
+/* Footer: contact heading and studio images */
+.formatted_description h5 {
+  font-family: "Silkscreen", monospace;
+  font-size: 18px;
+  letter-spacing: 2px;
+  color: var(--cw-cyan);
+  margin: 24px 0 8px;
+}
+
+.formatted_description p img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Notice box (Brave note) */
+.formatted_description blockquote {
+  margin: 16px 0;
+  padding: 12px 16px;
+  background: rgba(255, 212, 71, 0.08);
+  border: 2px solid var(--cw-gold);
+  border-left-width: 6px;
+  color: var(--cw-text);
+}
+
+.formatted_description blockquote p {
+  margin: 0;
+}
+
+.formatted_description blockquote strong {
+  color: var(--cw-gold);
+}
+
+/* Everything else on the page uses the pixel font too */
+#wrapper,
+#wrapper input,
+#wrapper textarea,
+#wrapper select {
+  font-family: "Pixelify Sans", "Silkscreen", monospace;
+}
+
+/* ---- side info, buttons, comments --------------------------------------- */
+
+.more_information_toggle,
+.game_info_panel_widget {
+  background: var(--cw-panel-2) !important;
+  color: var(--cw-text) !important;
+}
+
+.game_info_panel_widget td,
+.game_info_panel_widget a {
+  color: var(--cw-cyan-dim) !important;
+}
+
+.button,
+.button:visited {
+  font-family: "Silkscreen", monospace;
+  background: var(--cw-cyan) !important;
+  color: var(--cw-bg) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  text-shadow: none !important;
+  box-shadow: 4px 4px 0 #003b44 !important;
+}
+
+.button:hover {
+  background: var(--cw-gold) !important;
+}
+
+.community_post,
+.post_body {
+  color: var(--cw-text);
+}
+
+/* ---- layout: game, then screenshots in a row, then description -------- */
+
+.view_game_page .columns {
+  display: flex !important;
+  flex-direction: column;
+}
+
+.view_game_page .columns .left_col,
+.view_game_page .columns .right_col {
+  width: 100% !important;
+  max-width: none !important;
+  float: none !important;
+  padding: 0 !important;
+  box-sizing: border-box;
+}
+
+.view_game_page .columns .right_col {
+  order: -1;
+  margin-bottom: 24px;
+}
+
+.view_game_page .screenshot_list {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 0 10px;
+  scroll-snap-type: x mandatory;
+}
+
+.view_game_page .screenshot_list a {
+  flex: 0 0 auto;
+  margin: 0 !important;
+  scroll-snap-align: start;
+}
+
+.view_game_page .screenshot_list img {
+  display: block;
+  height: 200px;
+  width: auto;
+  max-width: none;
+  border: 2px solid var(--cw-cyan);
+}
+
+@media (max-width: 600px) {
+  .formatted_description h1 { font-size: 32px; letter-spacing: 2px; }
+  .formatted_description h2 { font-size: 18px; }
+  .formatted_description th,
+  .formatted_description td { padding: 6px 8px; font-size: 14px; }
+  .formatted_description table:nth-of-type(2) td:first-child { width: 90px; font-size: 11px; }
+  .formatted_description table:nth-of-type(2) td:first-child strong { font-size: 14px; }
+  .formatted_description table:nth-of-type(2) td:first-child img { width: 64px; }
+  .formatted_description td img { height: 24px; }
+}
