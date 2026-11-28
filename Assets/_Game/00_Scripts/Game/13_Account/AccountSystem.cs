@@ -21,6 +21,13 @@ public class AccountSaveData
     public bool localDirty;         // a file changed since the last successful upload
     public bool guestChosen;        // "Play as guest" picked: don't ask on every launch
 
+    /// <summary>
+    /// The account this browser's progress belongs to (null = guest progress).
+    /// Kept when a session ends, so logging into a different account never
+    /// uploads someone else's progress.
+    /// </summary>
+    public string ownerAccountId;
+
     /// <summary>Content hash of each file as last synced: saves that write identical data don't count as changes.</summary>
     public Dictionary<string, string> syncedHashes = new Dictionary<string, string>();
 }
@@ -54,7 +61,9 @@ public enum LoginOutcome
     /// <summary>The account already has a cloud save: the player must choose.</summary>
     NeedsChoice,
     /// <summary>This device had no progress yet: the cloud save was applied and the game restarts.</summary>
-    LoadedCloud
+    LoadedCloud,
+    /// <summary>New account, and this browser's progress belongs to another account: a fresh game starts.</summary>
+    StartedFresh
 }
 
 /// <summary>
@@ -165,6 +174,13 @@ public class AccountSystem : GameSystem<AccountSystem>
         data = Save.From(SaveFileName, new AccountSaveData()) ?? new AccountSaveData();
         data.syncedHashes ??= new Dictionary<string, string>();
 
+        // Saves from before ownerAccountId existed: a logged-in browser's progress is that account's.
+        if (IsLoggedIn && string.IsNullOrEmpty(data.ownerAccountId))
+        {
+            data.ownerAccountId = data.accountId;
+            Persist();
+        }
+
         if (!IsLoggedIn || !HasServer)
             yield break;
 
@@ -196,6 +212,7 @@ public class AccountSystem : GameSystem<AccountSystem>
             {
                 ApplyCloudFiles(cloud);
                 data.syncedRevision = revision;
+                data.ownerAccountId = data.accountId;
                 Persist();
                 Debug.Log($"[AccountSystem] Loaded cloud save (revision {revision}).");
             }
@@ -303,6 +320,8 @@ public class AccountSystem : GameSystem<AccountSystem>
             yield break;
         }
 
+        string previousOwner = data.ownerAccountId;
+
         data.token = session.Value<string>("token");
         data.email = session.Value<string>("email");
         data.accountId = session.Value<string>("accountId");
@@ -312,8 +331,22 @@ public class AccountSystem : GameSystem<AccountSystem>
         Persist();
         OnAccountChanged?.Invoke();
 
+        // This browser's progress belongs to a different account (that one keeps it in its cloud).
+        bool otherAccountsProgress = !string.IsNullOrEmpty(previousOwner) && previousOwner != data.accountId;
+
         // What does the account already hold?
         yield return Send("GET", "/save", null, requestTimeout, (c, t) => { status = c; body = t; });
+
+        if (status == 404 && otherAccountsProgress)
+        {
+            // New account: start it with a fresh game instead of a copy of the other account.
+            done?.Invoke(LoginOutcome.StartedFresh, null);
+            WipeLocalProgress();
+            data.ownerAccountId = data.accountId;
+            Persist();
+            RestartGame();
+            yield break;
+        }
 
         if (status == 404)
         {
@@ -328,9 +361,9 @@ public class AccountSystem : GameSystem<AccountSystem>
         {
             CacheCloud(cloud);
 
-            // Nothing to lose on this device (new browser, or its storage was
-            // wiped): load the cloud progress without asking.
-            if (IsFreshDevice())
+            // Nothing to lose on this device (new browser, wiped storage, or the
+            // progress is another account's): load the cloud progress without asking.
+            if (IsFreshDevice() || otherAccountsProgress)
             {
                 done?.Invoke(LoginOutcome.LoadedCloud, null);
                 yield return ResolveRoutine(true, null);
@@ -384,6 +417,7 @@ public class AccountSystem : GameSystem<AccountSystem>
 
         data.syncedRevision = cachedCloudRevision;
         data.localDirty = false;
+        data.ownerAccountId = data.accountId;
         PendingConflict = null;
         Persist();
 
@@ -404,13 +438,61 @@ public class AccountSystem : GameSystem<AccountSystem>
         OnAccountChanged?.Invoke();
     }
 
-    /// <summary>Logs out on this device. Local progress stays.</summary>
-    public void Logout()
+    /// <summary>
+    /// Logs out: uploads any unsaved progress to this account, then clears this
+    /// browser's progress and restarts with a fresh game, so the next account
+    /// starts from its own save. done(ok, error): on failure nothing is cleared.
+    /// </summary>
+    public void Logout(Action<bool, string> done = null)
     {
+        StartCoroutine(LogoutRoutine(done));
+    }
+
+    private IEnumerator LogoutRoutine(Action<bool, string> done)
+    {
+        if (IsLoggedIn && HasServer && (data.localDirty || HasMeaningfulLocalChanges()))
+        {
+            bool ok = false;
+            yield return UploadRoutine(false, r => ok = r);
+
+            if (!ok)
+            {
+                done?.Invoke(false, PendingConflict != null
+                    ? "Your cloud save changed on another device. Sync first, then log out."
+                    : "Couldn't save your progress to the cloud. Check your connection and try again.");
+                yield break;
+            }
+        }
+
+        WipeLocalProgress();
         ClearSession();
-        data.guestChosen = true;
+        data.ownerAccountId = null;
+        data.guestChosen = false;           // ask to log in again on the fresh start
         Persist();
         OnAccountChanged?.Invoke();
+
+        done?.Invoke(true, null);
+        RestartGame();
+    }
+
+    /// <summary>Deletes this browser's progress files (the account file stays) and blocks later saves until the restart.</summary>
+    private void WipeLocalProgress()
+    {
+        SaveSystem save = SaveSystem.Instance;
+        if (save == null)
+            return;
+
+        // The systems still hold the old progress in memory; their quit/pause
+        // saves must not write it back before the restart.
+        save.BlockSaves();
+
+        foreach (string name in save.SaveFileNames())
+        {
+            if (name != SaveFileName)
+                save.DeleteSave(name);
+        }
+
+        SaveSystem.Flush();
     }
 
     public void SyncNow(Action<bool, string> done = null)
@@ -476,6 +558,7 @@ public class AccountSystem : GameSystem<AccountSystem>
             data.syncedRevision = result.Value<int>("revision");
             data.localDirty = false;
             data.syncedHashes = hashes;
+            data.ownerAccountId = data.accountId;
             Persist();
             LastSyncedAt = DateTime.Now;
             ok = true;
@@ -500,7 +583,6 @@ public class AccountSystem : GameSystem<AccountSystem>
         done?.Invoke(ok);
     }
 
-    /// <summary>This device's progress, for the cloud summary and the choice screen.</summary>
     /// <summary>No stage or chapter cleared and still level 1.</summary>
     private bool IsFreshDevice()
     {

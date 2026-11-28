@@ -209,6 +209,10 @@ public class AccountPopupUI : MonoBehaviour
                     case LoginOutcome.NeedsChoice:
                         ShowChoice();
                         break;
+                    case LoginOutcome.StartedFresh:
+                        login.interactable = resend.interactable = back.interactable = false;
+                        Info("New account: starting a fresh game... the game will restart.");
+                        break;
                     case LoginOutcome.LoadedCloud:
                         login.interactable = resend.interactable = back.interactable = false;
                         Info("Found your saved progress. Loading it... the game will restart.");
@@ -321,8 +325,15 @@ public class AccountPopupUI : MonoBehaviour
 
         logout.onClick.AddListener(() =>
         {
-            Account.Logout();
-            ShowDone("Logged out. Your progress stays in this browser; log in again to sync it.");
+            sync.interactable = logout.interactable = false;
+            Info("Saving your progress, then logging out... the game will restart.");
+
+            Account.Logout((ok, error) =>
+            {
+                if (this == null || ok) return;
+                sync.interactable = logout.interactable = true;
+                Error(error);
+            });
         });
 
         close.onClick.AddListener(Close);
