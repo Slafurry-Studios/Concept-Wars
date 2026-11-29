@@ -69,7 +69,7 @@ public class ProfileSummaryUI : MonoBehaviour
         SetText(collectionText, total > 0
             ? $"{Mathf.RoundToInt(owned * 100f / total)}%"
             : "-");
-        SetText(stagesClearedText, playerSystem.CompletedLevelIds.Count.ToString());
+        SetText(stagesClearedText, playerSystem.ClearedStageCount.ToString());
 
         int itemTypes = 0;
         int totalItems = 0;

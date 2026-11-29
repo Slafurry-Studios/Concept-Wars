@@ -1,0 +1,13 @@
+var BF = System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance;
+var a = AccountSystem.Instance;
+var hs = typeof(AccountSystem).GetMethod("HandleSaved", BF);
+var fu = typeof(AccountSystem).GetField("uploadAt", BF);
+var d = (AccountSaveData)typeof(AccountSystem).GetField("data", BF).GetValue(a);
+hs.Invoke(a, new object[]{ "player" });
+float same = (float)fu.GetValue(a);
+string r = $"WB-25\t{(same<0 && !d.localDirty ? "PASS":"FAIL")}\tplayer.json saved with unchanged content after sync -> uploadAt {(same<0?"not scheduled":"scheduled")}, localDirty {d.localDirty}\n";
+CurrencySystem.Instance.AddCoins(5);
+float t1 = (float)fu.GetValue(a) - UnityEngine.Time.unscaledTime;
+System.AppDomain.CurrentDomain.SetData("wbT1", t1);
+System.AppDomain.CurrentDomain.SetData("wbDirty1", d.localDirty);
+return r + "T1=" + t1.ToString("0.00") + " dirty=" + d.localDirty;
