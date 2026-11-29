@@ -99,7 +99,7 @@ A manual workflow (`unity-itchio-deploy`) builds the game for WebGL, Windows and
 | Name | Role |
 |---|---|
 | Lord Zaini | Project Manager, Game Designer, Unity Programmer, Narrative Designer |
-| csw | 2D Artist |
+| csw | 2D Artist, Emotional Support Pet |
 
 ---
 
