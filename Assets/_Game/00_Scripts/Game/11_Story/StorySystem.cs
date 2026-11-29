@@ -390,14 +390,11 @@ public class StorySystem : GameSystem<StorySystem>
 
     private static void GrantRewards(StoryData story)
     {
-        RewardSystem rewardSystem = RewardSystem.Instance;
+        GrantAndShow(BuildRewardRequests(story));
+    }
 
-        if (rewardSystem == null)
-        {
-            Debug.LogError("[StorySystem] RewardSystem is unavailable; story rewards not granted.");
-            return;
-        }
-
+    private static List<RewardGrantRequest> BuildRewardRequests(StoryData story)
+    {
         List<RewardGrantRequest> requests = new();
 
         if (story.RewardEntries != null)
@@ -418,7 +415,21 @@ public class StorySystem : GameSystem<StorySystem>
             }
         }
 
-        if (requests.Count == 0)
+        return requests;
+    }
+
+    /// <summary>Grants the rewards and shows them in one popup (now, or after the next scene load).</summary>
+    private static void GrantAndShow(List<RewardGrantRequest> requests, Action<List<RewardData>, List<int>> showLater = null)
+    {
+        RewardSystem rewardSystem = RewardSystem.Instance;
+
+        if (rewardSystem == null)
+        {
+            Debug.LogError("[StorySystem] RewardSystem is unavailable; story rewards not granted.");
+            return;
+        }
+
+        if (requests == null || requests.Count == 0)
             return;
 
         List<RewardData> granted = new();
@@ -436,12 +447,129 @@ public class StorySystem : GameSystem<StorySystem>
             amounts.Add(result.GrantedAmount);
         }
 
-        if (granted.Count > 0)
+        if (granted.Count == 0)
+            return;
+
+        if (showLater != null)
+            showLater(granted, amounts);
+        else
             rewardSystem.ShowRewardPopup(granted, amounts);
     }
 
+    #endregion
+
+    #region Skip Tutorial
+
+    private List<RewardData> pendingSkipRewards;
+    private List<int> pendingSkipAmounts;
+
+    /// <summary>Onboarding can be skipped right now (an onboarding chapter or its follow-up is playing).</summary>
+    public bool CanSkipOnboarding =>
+        !IsOnboardingComplete && !completing && !battleInProgress &&
+        ((CurrentStory != null && IsOnboardingRun) || FollowUpStory != null);
+
+    /// <summary>
+    /// The player chose to skip the tutorial: every unfinished onboarding chapter
+    /// (and the stage select tutorial) is marked done, their first-clear rewards
+    /// are granted so the player keeps the starter characters and currency, and
+    /// the game returns to the main menu, where the rewards are shown.
+    /// </summary>
+    public void SkipOnboarding()
+    {
+        PlayerSystem player = PlayerSystem.Instance;
+
+        if (player == null || !player.IsPlayerDataLoaded || onboardingChapters == null)
+            return;
+
+        var totals = new Dictionary<RewardData, int>();
+        var order = new List<RewardData>();
+        var skipped = new List<StoryData>();
+
+        foreach (StoryData chapter in onboardingChapters)
+        {
+            if (chapter == null || skipped.Contains(chapter) || IsChapterCompleted(chapter))
+                continue;
+
+            skipped.Add(chapter);
+
+            foreach (RewardGrantRequest request in BuildRewardRequests(chapter))
+            {
+                if (!totals.ContainsKey(request.reward))
+                {
+                    totals[request.reward] = 0;
+                    order.Add(request.reward);
+                }
+
+                totals[request.reward] += request.amount;
+            }
+        }
+
+        var requests = new List<RewardGrantRequest>();
+        foreach (RewardData reward in order)
+            requests.Add(new RewardGrantRequest(reward, totals[reward]));
+
+        GrantAndShow(requests, (granted, amounts) =>
+        {
+            pendingSkipRewards = granted;
+            pendingSkipAmounts = amounts;
+        });
+
+        foreach (StoryData chapter in skipped)
+        {
+            if (!string.IsNullOrWhiteSpace(chapter.StoryId))
+                player.CompleteLevel(chapter.StoryId);
+
+            OnStoryCompleted?.Invoke(chapter);
+        }
+
+        if (!player.IsLevelCompleted(StageSelectTutorial.TutorialId))
+            player.CompleteLevel(StageSelectTutorial.TutorialId);
+
+        // Drop everything the onboarding run was waiting for.
+        ClearCurrentStory();
+        ClearAfterAction();
+        IsOnboardingRun = false;
+        FollowUpStory = null;
+        followUpLoading = false;
+        pendingToastScene = null;
+        pendingSceneToasts = null;
+        pendingGachaToasts = null;
+
+        if (toastUI != null)
+            toastUI.HideAll();
+
+        if (LevelSystem.Instance != null)
+            LevelSystem.Instance.ClearSession();
+
+        ResetTime();
+
+        Debug.Log($"[StorySystem] Tutorial skipped: {skipped.Count} chapter(s) completed, {requests.Count} reward(s) granted.");
+        LoadScene(mainMenuScene);
+    }
+
+    private void ShowPendingSkipRewards()
+    {
+        if (pendingSkipRewards == null)
+            return;
+
+        List<RewardData> rewards = pendingSkipRewards;
+        List<int> amounts = pendingSkipAmounts;
+        pendingSkipRewards = null;
+        pendingSkipAmounts = null;
+
+        if (RewardSystem.Instance != null)
+            RewardSystem.Instance.ShowRewardPopup(rewards, amounts);
+    }
+
+    #endregion
+
+    #region Flow Events
+
     private void HandleSceneLoaded(string sceneName)
     {
+        if (pendingSkipRewards != null && mainMenuScene != null && sceneName == mainMenuScene.SceneName)
+            ShowPendingSkipRewards();
+
         if (followUpLoading && IsStoryScene(sceneName))
             followUpLoading = false;
 

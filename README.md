@@ -1,8 +1,8 @@
 # Concept Wars
-Unity 6.3 LTS URP starter for Slafurry Studios — GameSystem base classes, Drive asset sync, and itch.io deploy included.
+A pixel-art bullet-hell where you command a squad of living concepts. Ideas have hierarchy. Prove yours is on top.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/9dee6058-b82a-43b4-ae26-eab6ffe699da" width="100%" alt="Concept Wars banner" />
+  <img src="https://github.com/user-attachments/assets/5f4e4fe4-bab1-40f9-b95b-8679e637a4bc" width="100%" alt="Concept Wars banner" />
 </p>
 
 <br>
@@ -15,44 +15,50 @@ Unity 6.3 LTS URP starter for Slafurry Studios — GameSystem base classes, Driv
 ---
 
 ## ABOUT
-Short paragraph explaining the project's purpose, scope, and what makes it worth using or contributing to. 2-4 sentences max.
+Concept Wars is a vertical bullet-hell shooter set in the Concept World, where ideas take form as Concept Spirits. You lead a squad of three, switch fighters mid-fight, and exploit a hierarchy of types (Abstract, Simple, Special, Primordial and Anomaly) to break every boss. Built in Unity 6.3 for WebGL and desktop, with a story mode, gacha recruitment and cloud saves.
 
 ---
 
 ## PLAY IT ON
 <p align="left">
-  <a href="https://lordzaini.itch.io/"><img src="https://img.shields.io/badge/ITCH.IO-ffffff?style=for-the-badge&logo=itch.io&logoColor=000000" /></a>
+  <a href="https://slafurrystudios.itch.io/concept-wars"><img src="https://img.shields.io/badge/ITCH.IO-ffffff?style=for-the-badge&logo=itch.io&logoColor=000000" /></a>
 </p>
 
 ---
 
 ## FEATURES
-- Feature one, described in a single clear line
-- Feature two
-- Feature three
-- Feature four
+- Squad of three: tag-in bursts, Perfect Switches and counter tag-ins reward well-timed switching
+- Type hierarchy: Abstract > Simple > Special > Abstract for double damage, and Primordial and Anomaly as each other's weakness
+- 12 Concept Spirits across six roles, each with a signature EX Skill, plus the screen-wiping Annihilator
+- Story mode with a prologue and 14 chapters across ten areas
+- 30+ stages with a boss every third stage, and Sweep for cleared stages
+- Gacha recruitment, character upgrades, and daily, weekly and monthly objectives
+- Email login with cloud saves, so progress follows you across devices
 
 ---
 
 ## ARCHITECTURE
-Brief summary of the core architecture pattern used, with a link to the full doc for anyone who wants details.
+Every system is a singleton that registers with a boot loader in `00_Boot`, which initializes systems in priority order before the first menu loads. Gameplay content is data-driven through ScriptableObjects (characters, enemies, levels, stories, objectives).
 
 ```
 Assets/_Game/
 ├── 00_Scripts/
-│   ├── Core/       — base classes & interfaces (Singleton, GameSystem, Manager)
-│   ├── Systems/    — persistent cross-scene services (Audio, Save, Scene, Localization)
-│   ├── Manager/    — per-session gameplay coordinators
-│   ├── Game/       — per-instance controllers & entities (+ Triggers/)
-│   ├── UI/         — reactive observers & screen coordination
-│   └── Utils/      — generic reusable helpers (GameFeel, extensions)
-├── 01_Objects/     — prefabs & data, grouped by domain
-├── 03_Audio/       — GameAudioMixer + Music/SFX (Drive-synced clips)
-├── 04_Scenes/      — Boot.unity (in Build Settings)
+│   ├── Core/       — base classes & interfaces (Singleton, GameSystem, LocalSingleton)
+│   ├── Systems/    — persistent cross-scene services (Audio, Save, Scene, Pause, Localization)
+│   ├── Game/       — gameplay domains: Player, Currency, Characters, Gameplay, Gacha,
+│   │                 Level, Reward, Shop, Inventory, Story, Objective, Account
+│   ├── UI/         — screens, popups & reusable UI components
+│   ├── Utils/      — generic helpers (GameFeel, UI effects, extensions)
+│   └── Trailer/    — editor-only trailer recording
+├── 01_Objects/     — prefabs & ScriptableObject data, grouped by domain
+├── 02_Art/         — sprites, backgrounds, fonts, UI art
+├── 03_Audio/       — GameAudioMixer + Music/SFX
+├── 04_Scenes/      — 00_Boot … 12_ObjectiveMenu
 └── 05_Settings/    — URP, Input
+payments/worker/    — Cloudflare Worker: email login, cloud saves, Midtrans payments
 ```
 
-See [`ARCHITECTURE.md`](./ARCHITECTURE.md) for the full breakdown of base classes, naming conventions, and design decisions.
+See [`ARCHITECTURE.md`](./ARCHITECTURE.md) for base classes, naming conventions and design decisions, and [`Modules.md`](./Modules.md) for every module and the public functions other systems use.
 
 ---
 
@@ -61,35 +67,39 @@ See [`ARCHITECTURE.md`](./ARCHITECTURE.md) for the full breakdown of base classe
 ### Prerequisites
 - Unity `6000.3.25f1` (see `ProjectSettings/ProjectVersion.txt`)
 - Git (no Git LFS — binaries are stored as plain blobs)
+- Node.js, only if you work on the server in `payments/worker` (see [`payments/README.md`](./payments/README.md))
 
 ### Setup
 ```bash
-git clone https://github.com/muhammadzaini213/concept-wars.git
-cd concept-wars
+git clone https://github.com/Slafurry-Studios/Concept-Wars.git
+cd Concept-Wars
 ```
-Open the project in Unity Hub, let it import, then open `Assets/_Game/04_Scenes/Boot.unity`.
+Open the project in Unity Hub, let it import, then open `Assets/_Game/04_Scenes/00_Boot.unity` and press Play.
 
 ---
 
 ## GITHUB WORKFLOWS
 
-CI/CD covers Google Drive asset sync (`track`/`retrieve`), a **PR compile gate** (`unity-compile`), and Unity builds deployed to itch.io. Setup (secrets/variables) and usage are documented in [`GITHUB_WORKFLOWS.md`](./GITHUB_WORKFLOWS.md).
+A manual workflow (`unity-itchio-deploy`) builds the game for WebGL, Windows and macOS and deploys it to itch.io, then posts a Discord notification and a GitHub Release with a generated changelog. Setup (secrets/variables) and usage are documented in [`GITHUB_WORKFLOWS.md`](./GITHUB_WORKFLOWS.md).
 
 ---
 
 ## TECH STACK
 ![Unity](https://img.shields.io/badge/Unity-000000?style=flat-square&logo=unity&logoColor=ffffff)
 ![C#](https://img.shields.io/badge/C%23-000000?style=flat-square&logo=csharp&logoColor=ffffff)
+![URP](https://img.shields.io/badge/URP-000000?style=flat-square&logo=unity&logoColor=ffffff)
 ![Cinemachine](https://img.shields.io/badge/Cinemachine-000000?style=flat-square&logo=unity&logoColor=ffffff)
 ![Newtonsoft.Json](https://img.shields.io/badge/Newtonsoft.Json-000000?style=flat-square&logo=json&logoColor=ffffff)
+![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-000000?style=flat-square&logo=cloudflare&logoColor=ffffff)
+![Midtrans](https://img.shields.io/badge/Midtrans-000000?style=flat-square&logoColor=ffffff)
 
 ---
 
 ## TEAM
-| Role | Name |
+| Name | Role |
 |---|---|
-| [Role] | [Name] |
-| [Role] | [Name] |
+| Lord Zaini | Project Manager, Game Designer, Unity Programmer, Narrative Designer |
+| csw | 2D Artist |
 
 ---
 
