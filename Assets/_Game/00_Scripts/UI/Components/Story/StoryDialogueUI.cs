@@ -9,7 +9,8 @@ using UnityEngine.UI;
 /// Plays a story dialogue segment in the story scene: speaker portraits and a
 /// typewriter dialogue box, centered narration, rule cards, chapter title cards,
 /// black screens, flashes and shakes. Tap / Space / Enter advances; Skip ends
-/// the segment.
+/// the segment. During onboarding a Skip Tutorial button (cloned from Skip)
+/// lets new players leave the tutorial after a confirmation.
 /// </summary>
 public class StoryDialogueUI : MonoBehaviour
 {
@@ -70,6 +71,7 @@ public class StoryDialogueUI : MonoBehaviour
     private Coroutine playRoutine;
     private bool advanceRequested;
     private bool skipRequested;
+    private Button skipTutorialButton;
     private CharacterData leftSpeaker;
     private CharacterData rightSpeaker;
     private Vector2 shakeBase;
@@ -83,6 +85,8 @@ public class StoryDialogueUI : MonoBehaviour
 
         if (skipButton != null)
             skipButton.onClick.AddListener(RequestSkip);
+
+        CreateSkipTutorialButton();
 
         if (shakeTarget != null)
             shakeBase = shakeTarget.anchoredPosition;
@@ -103,11 +107,14 @@ public class StoryDialogueUI : MonoBehaviour
 
         if (skipButton != null)
             skipButton.onClick.RemoveListener(RequestSkip);
+
+        if (skipTutorialButton != null)
+            skipTutorialButton.onClick.RemoveListener(RequestSkipTutorial);
     }
 
     private void Update()
     {
-        if (!IsPlaying || Keyboard.current == null)
+        if (!IsPlaying || Keyboard.current == null || SkipTutorialPopupUI.IsOpen)
             return;
 
         if (Keyboard.current.spaceKey.wasPressedThisFrame ||
@@ -136,8 +143,77 @@ public class StoryDialogueUI : MonoBehaviour
             backgroundImage.color = bg != null ? new Color(0.55f, 0.55f, 0.6f, 1f) : Color.black;
         }
 
+        RefreshSkipTutorialButton();
         playRoutine = StartCoroutine(PlayRoutine(titleStory));
     }
+
+    #region Skip Tutorial
+
+    private void CreateSkipTutorialButton()
+    {
+        if (skipButton == null)
+            return;
+
+        GameObject clone = Instantiate(skipButton.gameObject, skipButton.transform.parent);
+        clone.name = "SkipTutorialBtn";
+
+        skipTutorialButton = clone.GetComponent<Button>();
+        skipTutorialButton.onClick = new Button.ButtonClickedEvent();
+        skipTutorialButton.onClick.AddListener(RequestSkipTutorial);
+
+        // Sits to the left of Skip, same anchor and height.
+        var source = (RectTransform)skipButton.transform;
+        var rt = (RectTransform)clone.transform;
+        rt.sizeDelta = new Vector2(Mathf.Max(source.sizeDelta.x, 210f), source.sizeDelta.y);
+        rt.anchoredPosition = source.anchoredPosition - new Vector2(source.sizeDelta.x + 12f, 0f);
+
+        TMP_Text label = clone.GetComponentInChildren<TMP_Text>(true);
+        if (label != null)
+            label.text = "Skip Tutorial";
+
+        clone.SetActive(false);
+    }
+
+    private void RefreshSkipTutorialButton()
+    {
+        if (skipTutorialButton == null)
+            return;
+
+        StorySystem story = StorySystem.Instance;
+        skipTutorialButton.gameObject.SetActive(story != null && story.CanSkipOnboarding);
+    }
+
+    private void RequestSkipTutorial()
+    {
+        if (SkipTutorialPopupUI.IsOpen)
+            return;
+
+        SkipTutorialPopupUI.Show(confirmed =>
+        {
+            StorySystem story = StorySystem.Instance;
+
+            if (!confirmed || story == null || !story.CanSkipOnboarding)
+                return;
+
+            StopPlayback();
+            story.SkipOnboarding();
+        });
+    }
+
+    /// <summary>Stops the dialogue without reporting it finished.</summary>
+    private void StopPlayback()
+    {
+        if (playRoutine != null)
+            StopCoroutine(playRoutine);
+
+        playRoutine = null;
+        onFinished = null;
+
+        if (skipTutorialButton != null)
+            skipTutorialButton.gameObject.SetActive(false);
+    }
+
+    #endregion
 
     private void RequestAdvance()
     {
