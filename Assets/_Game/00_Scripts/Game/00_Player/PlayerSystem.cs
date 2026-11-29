@@ -61,6 +61,23 @@ public class PlayerSystem : GameSystem<PlayerSystem>
 
     public IReadOnlyList<CharacterData> CharacterOwned => characterOwned;
     public IReadOnlyCollection<string> CompletedLevelIds => completedLevelIds;
+
+    /// <summary>Main stages cleared. CompletedLevelIds also holds story chapters and tutorial flags.</summary>
+    public int ClearedStageCount
+    {
+        get
+        {
+            int count = 0;
+
+            foreach (string id in completedLevelIds)
+            {
+                if (id != null && id.StartsWith("stage_"))
+                    count++;
+            }
+
+            return count;
+        }
+    }
     public IReadOnlyList<string> LastTeamCharacterIds => lastTeamCharacterIds;
 
     public event Action<string> OnPlayerNameChanged;
