@@ -113,6 +113,9 @@ public class AnnihilatorManifestation : MonoBehaviour
 
     public float CooldownRemaining => cooldownTimer;
 
+    /// <summary>Story battles: the Annihilator is ready right now (before its tutorial guide).</summary>
+    public void ReadyNow() => cooldownTimer = 0f;
+
     public float CooldownDuration => cooldownDuration;
 
     public int PlayerLevel =>
@@ -185,7 +188,7 @@ public class AnnihilatorManifestation : MonoBehaviour
 
     public void ActivateManifestation()
     {
-        if (!CanManifest || manifestationCoroutine != null)
+        if (!CanManifest || manifestationCoroutine != null || FeatureLocks.BlockIfLocked(GameFeature.Annihilator))
             return;
 
         if (!chooseHierarchy)

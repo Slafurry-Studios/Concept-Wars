@@ -137,6 +137,120 @@ public class StorySegment
 
     [Tooltip("Tutorial / banter toasts shown during the battle.")]
     public StoryToastLine[] battleToasts = new StoryToastLine[0];
+
+    [Tooltip("Battle script: events run in order, each waiting for its trigger after the previous one finished.")]
+    public BattleEvent[] events = new BattleEvent[0];
+}
+
+/// <summary>What starts a battle event (checked only after the previous event finished).</summary>
+public enum BattleEventTrigger
+{
+    /// <summary>Right away.</summary>
+    Immediately,
+    /// <summary>Value seconds (game time) after the previous event finished.</summary>
+    AfterSeconds,
+    /// <summary>The Enemy is held at its HP floor (it would have died).</summary>
+    EnemyAtFloor,
+    /// <summary>The Enemy's HP is at or under Value (0-1).</summary>
+    EnemyHpBelow,
+    /// <summary>The Enemy is on the field.</summary>
+    EnemyAppears,
+    /// <summary>Every Enemy of this kind seen so far is gone.</summary>
+    EnemyDefeated,
+    /// <summary>The fielded teammate's HP is at or under Value (0-1).</summary>
+    ActiveHpBelow
+}
+
+public enum BattleActionType
+{
+    /// <summary>Shows Toast. Doesn't wait.</summary>
+    Toast,
+    /// <summary>Tutorial guide (pause, darken, blink the target). Waits until the player does it.</summary>
+    Guide,
+    /// <summary>Unlocks Feature for good.</summary>
+    Unlock,
+    /// <summary>The Enemy can't drop below Value (0-1) of its max HP. 0 = off.</summary>
+    EnemyFloor,
+    /// <summary>The Enemy gets back up with Value (0-1) of its max HP.</summary>
+    ReviveEnemy,
+    /// <summary>The Enemy takes 1/Value damage (Value 2 = twice as tough).</summary>
+    BuffEnemy,
+    /// <summary>The party can't drop below Value (0-1) of max HP. 0 = off.</summary>
+    PartyFloor,
+    /// <summary>Every fielded teammate's HP becomes Value (0-1); fallen ones get up.</summary>
+    PartyHealth,
+    /// <summary>Character is kept off the field (and out of the HUD) until Join.</summary>
+    Bench,
+    /// <summary>Benched Character arrives with full HP.</summary>
+    Join,
+    /// <summary>Replacement takes over Character's slot, on the field if Character was.</summary>
+    Replace,
+    /// <summary>Waits Value seconds (game time).</summary>
+    Wait
+}
+
+/// <summary>Which control a Guide action teaches.</summary>
+public enum BattleGuide
+{
+    /// <summary>Move with WASD / arrows. No pause; done after the player moves.</summary>
+    Move,
+    ExSkill,
+    /// <summary>Switch to Character.</summary>
+    Switch,
+    Annihilator,
+    /// <summary>In the Annihilator choice, pick Hierarchy.</summary>
+    AnnihilatorType
+}
+
+[Serializable]
+public class BattleAction
+{
+    public BattleActionType type = BattleActionType.Toast;
+
+    [Tooltip("Toast")]
+    public StoryToastLine toast = new StoryToastLine();
+
+    [Tooltip("Guide")]
+    public BattleGuide guide = BattleGuide.ExSkill;
+    public string guideSpeaker;
+    [TextArea(1, 3)] public string guideMessage;
+    [Tooltip("Guide (AnnihilatorType): the hierarchy to pick.")]
+    public CharacterType hierarchy = CharacterType.ABSTRACT;
+
+    [Tooltip("Unlock")]
+    public GameFeature feature = GameFeature.ExSkill;
+
+    [Tooltip("EnemyFloor, ReviveEnemy, BuffEnemy")]
+    public EnemyData enemy;
+
+    [Tooltip("Bench, Join, Replace, Guide (Switch)")]
+    public CharacterData character;
+    [Tooltip("Replace: who takes the slot")]
+    public CharacterData replacement;
+
+    [Tooltip("EnemyFloor / ReviveEnemy / PartyFloor / PartyHealth: share of max HP (0-1). BuffEnemy: toughness. Wait: seconds.")]
+    public float value;
+}
+
+[Serializable]
+public class BattleEvent
+{
+    [Tooltip("Your own label, e.g. \"1c Anon rises and flees\".")]
+    public string note;
+
+    public BattleEventTrigger trigger = BattleEventTrigger.Immediately;
+
+    [Tooltip("EnemyAtFloor / EnemyHpBelow / EnemyAppears / EnemyDefeated")]
+    public EnemyData enemy;
+
+    [Tooltip("AfterSeconds: seconds. EnemyHpBelow / ActiveHpBelow: share of max HP (0-1).")]
+    public float value;
+
+    [Min(0f), Tooltip("Fire anyway after this many seconds of waiting (0 = never), so a battle can't get stuck when the player plays too well.")]
+    public float fallbackSeconds;
+
+    [Tooltip("Run in order. A Guide or Wait holds the next action until it finishes.")]
+    public BattleAction[] actions = new BattleAction[0];
 }
 
 [Serializable]

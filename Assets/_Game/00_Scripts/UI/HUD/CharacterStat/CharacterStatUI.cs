@@ -16,6 +16,28 @@ public class CharacterStatUI : MonoBehaviour
         InitializeUI();
     }
 
+    /// <summary>Story battles: hides a slot that hasn't joined yet, or shows it when it does.</summary>
+    public void SetPanelVisible(int index, bool visible)
+    {
+        if (characterPanels != null && index >= 0 && index < characterPanels.Length && characterPanels[index] != null)
+            characterPanels[index].gameObject.SetActive(visible);
+    }
+
+    /// <summary>Story battles: re-binds a slot's panel after another character took it over.</summary>
+    public void RefreshPanel(int index)
+    {
+        if (gameplayInitializer == null || characterPanels == null ||
+            index < 0 || index >= characterPanels.Length || characterPanels[index] == null)
+        {
+            return;
+        }
+
+        Character character = gameplayInitializer.GetCharacter(index);
+
+        if (character != null)
+            characterPanels[index].Initialize(character, exSkillController);
+    }
+
     public void InitializeUI()
     {
         if (gameplayInitializer == null)

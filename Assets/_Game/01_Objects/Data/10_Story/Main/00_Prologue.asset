@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4877fb6ffc62fe90d83c8e4d3d4cb55f, type: 3}
   m_Name: 00_Prologue
   m_EditorClassIdentifier: Assembly-CSharp::StoryData
-  storyId: story_main_00
+  storyId: story_tut_00
   storyName: Three Rules
   storyDescription: A faint voice explains the rules of the Concept World.
   chapterLabel: PROLOGUE
@@ -32,17 +32,6 @@ MonoBehaviour:
       blackScreen: 1
       background: {fileID: 0}
       effect: 0
-    - style: 1
-      speaker: {fileID: 0}
-      speakerName: 
-      rightSide: 0
-      label: 
-      heading: 
-      text: There is no music. No visible environment. Only a voice explaining something
-        that sounds almost like an instruction manual.
-      blackScreen: 1
-      background: {fileID: 0}
-      effect: 0
     - style: 0
       speaker: {fileID: 0}
       speakerName: Council
@@ -50,17 +39,6 @@ MonoBehaviour:
       label: 
       heading: 
       text: Before you enter the Concept World, there are three rules you must understand.
-      blackScreen: 1
-      background: {fileID: 0}
-      effect: 0
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Council
-      rightSide: 0
-      label: 
-      heading: 
-      text: These rules are not suggestions. They are the foundation of how you must
-        understand everything you encounter there.
       blackScreen: 1
       background: {fileID: 0}
       effect: 0
@@ -72,17 +50,6 @@ MonoBehaviour:
       heading: CONCEPT SPIRITS ARE NOT HUMAN.
       text: Think of them as animals. They may look, speak, or behave like humans,
         but don't mistake their appearance for what they are.
-      blackScreen: 1
-      background: {fileID: 0}
-      effect: 0
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Council
-      rightSide: 0
-      label: 
-      heading: 
-      text: Their personalities, bodies, and behaviors are merely how your mind interprets
-        something that would otherwise be incomprehensible.
       blackScreen: 1
       background: {fileID: 0}
       effect: 0
@@ -98,57 +65,13 @@ MonoBehaviour:
       blackScreen: 1
       background: {fileID: 0}
       effect: 0
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Council
-      rightSide: 0
-      label: 
-      heading: 
-      text: Some may cooperate. Others may compete. Their interests can overlap,
-        contradict, or even depend on one another.
-      blackScreen: 1
-      background: {fileID: 0}
-      effect: 0
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Council
-      rightSide: 0
-      label: 
-      heading: 
-      text: Do not assume that their actions are motivated by the same reasons as
-        yours.
-      blackScreen: 1
-      background: {fileID: 0}
-      effect: 0
     - style: 2
       speaker: {fileID: 0}
       speakerName: 
       rightSide: 0
       label: RULE 03
       heading: THERE IS NO SUCH THING AS GOOD OR EVIL AMONG CONCEPT SPIRITS.
-      text: Don't judge them by human morality. Helping some concepts while harming
-        others doesn't make them good or evil.
-      blackScreen: 1
-      background: {fileID: 0}
-      effect: 0
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Council
-      rightSide: 0
-      label: 
-      heading: 
-      text: A Concept Spirit may cause something terrible without understanding it
-        as an act of cruelty. Another may help you for reasons you would never expect.
-      blackScreen: 1
-      background: {fileID: 0}
-      effect: 0
-    - style: 1
-      speaker: {fileID: 0}
-      speakerName: 
-      rightSide: 0
-      label: 
-      heading: 
-      text: ...
+      text: Don't judge them by human morality.
       blackScreen: 1
       background: {fileID: 0}
       effect: 0
@@ -168,27 +91,7 @@ MonoBehaviour:
       rightSide: 0
       label: 
       heading: 
-      text: You will understand eventually.
-      blackScreen: 1
-      background: {fileID: 0}
-      effect: 0
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Fajar
-      rightSide: 0
-      label: 
-      heading: 
-      text: Eventually? That's reassuring.
-      blackScreen: 1
-      background: {fileID: 0}
-      effect: 0
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Council
-      rightSide: 0
-      label: 
-      heading: 
-      text: Remember these rules, Your Majesty.
+      text: You will understand eventually. Remember these rules, Your Majesty.
       blackScreen: 1
       background: {fileID: 0}
       effect: 0
@@ -202,25 +105,25 @@ MonoBehaviour:
       blackScreen: 1
       background: {fileID: 0}
       effect: 0
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Council
-      rightSide: 0
-      label: 
-      heading: 
-      text: You are about to enter a world that does not operate according to human
-        principles.
-      blackScreen: 1
-      background: {fileID: 0}
-      effect: 0
     - style: 1
       speaker: {fileID: 0}
       speakerName: 
       rightSide: 0
       label: 
       heading: 
-      text: The sound of a digital interface hums to life.
-      blackScreen: 1
+      text: Fajar is working late on a freelance programming project.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 0}
+      speakerName: AI Assistant
+      rightSide: 1
+      label: 
+      heading: 
+      text: You've reached your current usage limit. Please wait until your quota
+        resets.
+      blackScreen: 0
       background: {fileID: 0}
       effect: 0
     - style: 0
@@ -229,19 +132,174 @@ MonoBehaviour:
       rightSide: 0
       label: 
       heading: 
-      text: "Hold on. I haven't even agreed to\u2014"
-      blackScreen: 1
+      text: You've got to be kidding me. Whatever. I'll just do it manually.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 1
+      speaker: {fileID: 0}
+      speakerName: 
+      rightSide: 0
+      label: 
+      heading: 
+      text: A new assignment appears, with an unusual interface and a single unlabeled
+        button.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 0}
+      speakerName: Fajar
+      rightSide: 0
+      label: 
+      heading: 
+      text: I should probably know what it does before clicking it.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 1
+      speaker: {fileID: 0}
+      speakerName: 
+      rightSide: 0
+      label: 
+      heading: 
+      text: 
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 0}
+      speakerName: Fajar
+      rightSide: 0
+      label: 
+      heading: 
+      text: ...Eh. Let's see.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 1
+      speaker: {fileID: 0}
+      speakerName: 
+      rightSide: 0
+      label: 
+      heading: 
+      text: Click.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 1
+      speaker: {fileID: 0}
+      speakerName: 
+      rightSide: 0
+      label: 
+      heading: 
+      text: The screen freezes. A strange distortion spreads across the monitor.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 2
+    - style: 0
+      speaker: {fileID: 0}
+      speakerName: Fajar
+      rightSide: 0
+      label: 
+      heading: 
+      text: Wait, what?
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 1
+      speaker: {fileID: 0}
+      speakerName: 
+      rightSide: 0
+      label: 
+      heading: 
+      text: 
+      blackScreen: 0
       background: {fileID: 0}
       effect: 1
+    - style: 1
+      speaker: {fileID: 0}
+      speakerName: 
+      rightSide: 0
+      label: 
+      heading: 
+      text: Fajar opens his eyes in a world that doesn't seem to make sense. Concept
+        Spirits argue, chase each other, and somehow every argument turns into a
+        bullet-hell fight.
+      blackScreen: 0
+      background: {fileID: -7377295934022830490, guid: 19247b60b0e7d1b67a7879c075e62f0a,
+        type: 3}
+      effect: 0
+    - style: 1
+      speaker: {fileID: 0}
+      speakerName: 
+      rightSide: 0
+      label: 
+      heading: 
+      text: A projectile flies past Fajar.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 2
+    - style: 0
+      speaker: {fileID: 0}
+      speakerName: Fajar
+      rightSide: 0
+      label: 
+      heading: 
+      text: WHAT WAS THAT?!
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 0}
+      speakerName: Fajar
+      rightSide: 0
+      label: 
+      heading: 
+      text: Phone? Gone. Wallet? Gone.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 0}
+      speakerName: Fajar
+      rightSide: 0
+      label: 
+      heading: 
+      text: I shouldn't have clicked that button.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 0}
+      speakerName: ???
+      rightSide: 1
+      label: 
+      heading: 
+      text: HEEEEEEEEEEEEY!!!
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 0}
+      speakerName: Fajar
+      rightSide: 0
+      label: 
+      heading: 
+      text: ...Oh, great.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
     level: {fileID: 0}
     team: []
     scriptedLoss: 0
     scriptedLossSeconds: 45
     battleToasts: []
+    events: []
   background: {fileID: 0}
   storyRewards: []
   rewardEntries: []
-  nextStory: {fileID: 11400000, guid: 1dfb5eff8c92c56219bc0f921d9b8c4a, type: 2}
+  nextStory: {fileID: 11400000, guid: a3e6b420d3ed1bf02bbaf53a62fbd13f, type: 2}
   afterScene: {fileID: 0}
   afterSceneToasts: []
   afterGachaPullToasts: []

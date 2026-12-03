@@ -48,6 +48,17 @@ public class Health : MonoBehaviour, IDamageable
 
     public Shield Shield => shield;
 
+    /// <summary>
+    /// Story battles: HP never drops below this (0 = off). The entity stays
+    /// alive at the floor and <see cref="OnFloorReached"/> fires, so a scripted
+    /// event can take over (a boss rising again, a party that can't lose).
+    /// </summary>
+    public float MinHealth { get; set; }
+
+    public bool IsAtFloor => MinHealth > 0f && !isDead && currentHealth <= MinHealth + 0.01f;
+
+    public event Action OnFloorReached;
+
     public float HealthPercentage => maxHealth > 0f
         ? currentHealth / maxHealth
         : 0f;
@@ -120,11 +131,25 @@ public class Health : MonoBehaviour, IDamageable
             return;
         }
 
+        bool floored = false;
+
+        if (MinHealth > 0f && currentHealth - finalDamage <= MinHealth)
+        {
+            finalDamage = Mathf.Max(0f, currentHealth - MinHealth);
+            floored = true;
+        }
+
         currentHealth = Mathf.Max(0f, currentHealth - finalDamage);
 
         OnDamaged?.Invoke();
         OnAnyDamaged?.Invoke(this, finalDamage);
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
+
+        if (floored)
+        {
+            OnFloorReached?.Invoke();
+            return;
+        }
 
         if (currentHealth <= 0f)
             Die();
@@ -175,6 +200,21 @@ public class Health : MonoBehaviour, IDamageable
         currentHealth = Mathf.Clamp(maxHealth * Mathf.Clamp01(healthFraction), 1f, maxHealth);
 
         OnAnyHealed?.Invoke(this, currentHealth);
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
+    }
+
+    /// <summary>Story battles: sets HP to a fraction of max on a living entity.</summary>
+    public void SetHealthFraction(float fraction)
+    {
+        if (isDead)
+            return;
+
+        float previous = currentHealth;
+        currentHealth = Mathf.Clamp(maxHealth * Mathf.Clamp01(fraction), 1f, maxHealth);
+
+        if (currentHealth > previous)
+            OnAnyHealed?.Invoke(this, currentHealth - previous);
+
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
     }
 

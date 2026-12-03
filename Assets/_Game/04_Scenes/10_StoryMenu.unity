@@ -1464,16 +1464,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StorySelectionUI
   stories:
-  - {fileID: 11400000, guid: c41e8e45ffb5a5e7dabe474018348ef2, type: 2}
-  - {fileID: 11400000, guid: 1dfb5eff8c92c56219bc0f921d9b8c4a, type: 2}
-  - {fileID: 11400000, guid: 47b7920ce3ed0536288f9dc6be308054, type: 2}
-  - {fileID: 11400000, guid: 621f00404863a5dbea20debba0833bf5, type: 2}
-  - {fileID: 11400000, guid: 9ee80f1694c103f3a8ade00d19956f4b, type: 2}
-  - {fileID: 11400000, guid: 5d3618b71b7cc23e299055b24f810ab1, type: 2}
-  - {fileID: 11400000, guid: b2b20b1b20889d1c885487efbc334c35, type: 2}
-  - {fileID: 11400000, guid: 81e55da408f5fb8f9b56a7d249bcc294, type: 2}
-  - {fileID: 11400000, guid: e37f85c34b98be2d5b320c70fd1d9919, type: 2}
-  - {fileID: 11400000, guid: 089b62fa179edbf0b82e33ae02d0a4de, type: 2}
+  - {fileID: 11400000, guid: 2308b242a5c16354e952369bdcc1e1e6, type: 2}
+  - {fileID: 11400000, guid: a3e6b420d3ed1bf02bbaf53a62fbd13f, type: 2}
+  - {fileID: 11400000, guid: 87f2678c237ec3b8bb993dc939144c23, type: 2}
   - {fileID: 11400000, guid: c2303977e22bd8bb7b781ef76466a4df, type: 2}
   - {fileID: 11400000, guid: e12c7d355fe66992d8f7b3daf93eb547, type: 2}
   - {fileID: 11400000, guid: a35ce0dd54cd9d3a3b0b6239e73d3188, type: 2}

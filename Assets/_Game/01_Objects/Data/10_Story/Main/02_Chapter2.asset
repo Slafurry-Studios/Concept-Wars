@@ -12,11 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4877fb6ffc62fe90d83c8e4d3d4cb55f, type: 3}
   m_Name: 02_Chapter2
   m_EditorClassIdentifier: Assembly-CSharp::StoryData
-  storyId: story_main_02
-  storyName: Welcome to the Chaos
-  storyDescription: Abstract landscapes, bizarre creatures, and nobody seems concerned.
+  storyId: story_tut_02
+  storyName: The Endless Loop
+  storyDescription: Tren keeps coming back, and only the King's authority can end
+    it.
   chapterLabel: CHAPTER 2
-  previousStory: {fileID: 11400000, guid: 1dfb5eff8c92c56219bc0f921d9b8c4a, type: 2}
+  previousStory: {fileID: 11400000, guid: a3e6b420d3ed1bf02bbaf53a62fbd13f, type: 2}
   requiredLevel: {fileID: 0}
   storyPrefab: {fileID: 0}
   segments:
@@ -28,305 +29,98 @@ MonoBehaviour:
       rightSide: 0
       label: 
       heading: 
-      text: Fajar slowly opens his eyes. He is standing in a strange environment.
+      text: The group continues traveling through the Concept World.
       blackScreen: 0
       background: {fileID: 0}
       effect: 0
-    - style: 1
-      speaker: {fileID: 0}
+    - style: 0
+      speaker: {fileID: 11400000, guid: e5a4c2003775679f7b6197557d77e1fb, type: 2}
       speakerName: 
       rightSide: 0
       label: 
       heading: 
-      text: The landscape stretches in directions that don't seem to make sense.
-        The ground is covered in abstract patterns, and the sky has an unfamiliar
-        color.
+      text: OH!!! LOOK!!!
       blackScreen: 0
       background: {fileID: 0}
       effect: 0
-    - style: 1
-      speaker: {fileID: 0}
+    - style: 0
+      speaker: {fileID: 11400000, guid: 861c91e0066ee5902b97918f4a0a639a, type: 2}
       speakerName: 
-      rightSide: 0
-      label: 
-      heading: 
-      text: One Concept Spirit is being chased by several others. Another throws
-        projectiles at someone who seems completely uninterested. Two more are arguing,
-        and their argument has somehow turned into a bullet-hell fight.
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 1
-      speaker: {fileID: 0}
-      speakerName: 
-      rightSide: 0
-      label: 
-      heading: 
-      text: Nobody seems particularly concerned.
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Fajar
-      rightSide: 0
-      label: 
-      heading: 
-      text: ...
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Fajar
-      rightSide: 0
-      label: 
-      heading: 
-      text: What?
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 1
-      speaker: {fileID: 0}
-      speakerName: 
-      rightSide: 0
-      label: 
-      heading: 
-      text: A small creature passes by, carrying something that resembles a giant
-        pencil.
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Fajar
-      rightSide: 0
-      label: 
-      heading: 
-      text: Is that... a person?
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 1
-      speaker: {fileID: 0}
-      speakerName: 
-      rightSide: 0
-      label: 
-      heading: 
-      text: The creature disappears behind a strange structure.
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Fajar
-      rightSide: 0
-      label: 
-      heading: 
-      text: No. Never mind.
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Spirit A
-      rightSide: 0
-      label: 
-      heading: 
-      text: YOU TOOK IT!
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Spirit B
       rightSide: 1
       label: 
       heading: 
-      text: I DIDN'T TAKE ANYTHING!
+      text: Oh? What's this? A new face?
       blackScreen: 0
       background: {fileID: 0}
       effect: 0
-    - style: 1
-      speaker: {fileID: 0}
+    - style: 0
+      speaker: {fileID: 11400000, guid: f84f736e81305891196beccef0305ec9, type: 2}
       speakerName: 
-      rightSide: 0
-      label: 
-      heading: 
-      text: A projectile flies past Fajar.
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 2
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Fajar
-      rightSide: 0
-      label: 
-      heading: 
-      text: Okay. Nope.
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 1
-      speaker: {fileID: 0}
-      speakerName: 
-      rightSide: 0
-      label: 
-      heading: 
-      text: Another projectile hits the ground nearby.
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 2
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Fajar
-      rightSide: 0
-      label: 
-      heading: 
-      text: WHAT WAS THAT?!
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Fajar
-      rightSide: 0
-      label: 
-      heading: 
-      text: Are they seriously fighting with projectiles?!
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 1
-      speaker: {fileID: 0}
-      speakerName: 
-      rightSide: 0
-      label: 
-      heading: 
-      text: The surrounding Concept Spirits carry on as if nothing unusual is happening.
-        Some walk past the fight. Others watch for a moment, then go back to what
-        they were doing.
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 1
-      speaker: {fileID: 0}
-      speakerName: 
-      rightSide: 0
-      label: 
-      heading: 
-      text: Fajar takes a few steps backward.
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Fajar
-      rightSide: 0
-      label: 
-      heading: 
-      text: I shouldn't have clicked that button.
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Fajar
-      rightSide: 0
-      label: 
-      heading: 
-      text: Phone? Gone.
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Fajar
-      rightSide: 0
-      label: 
-      heading: 
-      text: Wallet? Gone.
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Fajar
-      rightSide: 0
-      label: 
-      heading: 
-      text: Great. No phone, no internet, no familiar landmarks...
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 1
-      speaker: {fileID: 0}
-      speakerName: 
-      rightSide: 0
-      label: 
-      heading: 
-      text: A nearby Spirit suddenly crashes into the ground.
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 2
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Fajar
-      rightSide: 0
-      label: 
-      heading: 
-      text: And apparently, no safety regulations.
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 1
-      speaker: {fileID: 0}
-      speakerName: 
-      rightSide: 0
-      label: 
-      heading: 
-      text: Fajar walks toward what looks like a path. After several minutes, he
-        realizes the scenery doesn't change in any predictable way.
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Fajar
-      rightSide: 0
-      label: 
-      heading: 
-      text: ...Wait.
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Fajar
-      rightSide: 0
-      label: 
-      heading: 
-      text: Didn't I just pass this place?
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Fajar
-      rightSide: 0
-      label: 
-      heading: 
-      text: Okay. That's not good.
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: ???
       rightSide: 1
       label: 
       heading: 
-      text: HEEEEEEEEEEEEY!!!
+      text: Well, well. Isn't this interesting?
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 11400000, guid: 861c91e0066ee5902b97918f4a0a639a, type: 2}
+      speakerName: 
+      rightSide: 1
+      label: 
+      heading: 
+      text: Tren. Trend, if you prefer the full name.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 11400000, guid: f84f736e81305891196beccef0305ec9, type: 2}
+      speakerName: 
+      rightSide: 1
+      label: 
+      heading: 
+      text: And I'm Trady. Trade.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 11400000, guid: 861c91e0066ee5902b97918f4a0a639a, type: 2}
+      speakerName: 
+      rightSide: 1
+      label: 
+      heading: 
+      text: So you're the new King? Let's see what you can do.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 11400000, guid: f030c5b604997dacfaea867d37529fce, type: 2}
+      speakerName: 
+      rightSide: 0
+      label: 
+      heading: 
+      text: Your Majesty, I would advise caution. Their concepts are not particularly
+        easy to deal with.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 11400000, guid: f84f736e81305891196beccef0305ec9, type: 2}
+      speakerName: 
+      rightSide: 1
+      label: 
+      heading: 
+      text: We only want to see whether our new King is worth the attention.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 11400000, guid: e5a4c2003775679f7b6197557d77e1fb, type: 2}
+      speakerName: 
+      rightSide: 0
+      label: 
+      heading: 
+      text: THEY LOOK STRONG!!!
       blackScreen: 0
       background: {fileID: 0}
       effect: 0
@@ -336,7 +130,17 @@ MonoBehaviour:
       rightSide: 0
       label: 
       heading: 
-      text: ...Oh, great.
+      text: You keep saying that.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 11400000, guid: 861c91e0066ee5902b97918f4a0a639a, type: 2}
+      speakerName: 
+      rightSide: 1
+      label: 
+      heading: 
+      text: Let's have some fun!
       blackScreen: 0
       background: {fileID: 0}
       effect: 0
@@ -345,11 +149,992 @@ MonoBehaviour:
     scriptedLoss: 0
     scriptedLossSeconds: 45
     battleToasts: []
-  background: {fileID: -7377295934022830490, guid: 19247b60b0e7d1b67a7879c075e62f0a,
+    events: []
+  - type: 1
+    lines: []
+    level: {fileID: 11400000, guid: a0acb898171ab65a4915db9f69d22f66, type: 2}
+    team:
+    - {fileID: 11400000, guid: e5a4c2003775679f7b6197557d77e1fb, type: 2}
+    - {fileID: 11400000, guid: f030c5b604997dacfaea867d37529fce, type: 2}
+    - {fileID: 11400000, guid: 2427568e74d898eb2a009073ab81c9c4, type: 2}
+    scriptedLoss: 0
+    scriptedLossSeconds: 45
+    battleToasts: []
+    events:
+    - note: '2a start: Bokusu benched, floors'
+      trigger: 0
+      enemy: {fileID: 0}
+      value: 0
+      fallbackSeconds: 0
+      actions:
+      - type: 8
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 11400000, guid: 2427568e74d898eb2a009073ab81c9c4, type: 2}
+        replacement: {fileID: 0}
+        value: 0
+      - type: 6
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0.25
+      - type: 3
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 11400000, guid: 104adaac47317c41da5601da3eba971e, type: 2}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0.05
+      - type: 3
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 11400000, guid: 468bb10421e21b082a87dbf733f42bc4, type: 2}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0.3
+      - type: 0
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 11400000, guid: e5a4c2003775679f7b6197557d77e1fb, type: 2}
+          speakerName: 
+          text: TWO AT ONCE?! NO PROBLEM!!!
+          duration: 2.85
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+    - note: 2b Tren falls and comes back on his own
+      trigger: 2
+      enemy: {fileID: 11400000, guid: 104adaac47317c41da5601da3eba971e, type: 2}
+      value: 0
+      fallbackSeconds: 45
+      actions:
+      - type: 0
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 11400000, guid: 861c91e0066ee5902b97918f4a0a639a, type: 2}
+          speakerName: 
+          text: Did you miss me? Trends always come back.
+          duration: 3.55
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+      - type: 4
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 11400000, guid: 104adaac47317c41da5601da3eba971e, type: 2}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 1
+      - type: 0
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 11400000, guid: e5a4c2003775679f7b6197557d77e1fb, type: 2}
+          speakerName: 
+          text: THAT'S CHEATING!!!
+          duration: 2.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+    - note: 2c Tren knocks the whole party down
+      trigger: 1
+      enemy: {fileID: 0}
+      value: 3
+      fallbackSeconds: 0
+      actions:
+      - type: 6
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0.01
+      - type: 7
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0.01
+      - type: 0
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: Fajar
+          text: ...We lost.
+          duration: 2.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+    - note: 2d Bokusu arrives, everyone gets up, shield guide
+      trigger: 1
+      enemy: {fileID: 0}
+      value: 2
+      fallbackSeconds: 0
+      actions:
+      - type: 9
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 11400000, guid: 2427568e74d898eb2a009073ab81c9c4, type: 2}
+        replacement: {fileID: 0}
+        value: 0
+      - type: 7
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 1
+      - type: 6
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0.25
+      - type: 0
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 11400000, guid: 2427568e74d898eb2a009073ab81c9c4, type: 2}
+          speakerName: 
+          text: ...You look like you could use a shield.
+          duration: 3.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+      - type: 0
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 11400000, guid: e5a4c2003775679f7b6197557d77e1fb, type: 2}
+          speakerName: 
+          text: FINALLY!!! SOMEONE WHO CAN KEEP US ALIVE!!!
+          duration: 3.65
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+      - type: 1
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 2
+        guideSpeaker: Bokusu
+        guideMessage: Switch to Bokusu.
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 11400000, guid: 2427568e74d898eb2a009073ab81c9c4, type: 2}
+        replacement: {fileID: 0}
+        value: 0
+      - type: 1
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: Bokusu
+        guideMessage: My barrier protects whoever is currently active. Use it when
+          bullets pile up.
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+    - note: 2f Tren falls again, Cashino brings him back
+      trigger: 2
+      enemy: {fileID: 11400000, guid: 104adaac47317c41da5601da3eba971e, type: 2}
+      value: 0
+      fallbackSeconds: 40
+      actions:
+      - type: 0
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 11400000, guid: 8dd8fff2790dd37228cfea376b6e24d5, type: 2}
+          speakerName: 
+          text: OHHH!!! LOOKS LIKE WE HAVE MORE CUSTOMERS!!!
+          duration: 3.7
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+      - type: 0
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 11400000, guid: 8dd8fff2790dd37228cfea376b6e24d5, type: 2}
+          speakerName: 
+          text: ALL OR NOTHING, TREN!!! GET UP!!!
+          duration: 3.15
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+      - type: 4
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 11400000, guid: 104adaac47317c41da5601da3eba971e, type: 2}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 1
+    - note: 2g Warlock takes Ei-Pi's place, 2h Noz explains the hierarchy
+      trigger: 1
+      enemy: {fileID: 0}
+      value: 2
+      fallbackSeconds: 0
+      actions:
+      - type: 10
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 11400000, guid: e5a4c2003775679f7b6197557d77e1fb, type: 2}
+        replacement: {fileID: 11400000, guid: c3e64c97bdf51dc37bfd93cf40728166, type: 2}
+        value: 0
+      - type: 0
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 11400000, guid: c3e64c97bdf51dc37bfd93cf40728166, type: 2}
+          speakerName: 
+          text: HEY! YOU GUYS FIGHTING?! NICE. I'M IN.
+          duration: 3.4
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+      - type: 0
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 11400000, guid: e5a4c2003775679f7b6197557d77e1fb, type: 2}
+          speakerName: 
+          text: EEEEHHHHH!!!! MAYDAY MAYDAY, LOST SIGNAL LOST SIGNAL
+          duration: 4.1
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+      - type: 0
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 11400000, guid: f030c5b604997dacfaea867d37529fce, type: 2}
+          speakerName: 
+          text: Warlock is an Abstract concept. Tren is Simple.
+          duration: 3.8500001
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+      - type: 0
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 11400000, guid: f030c5b604997dacfaea867d37529fce, type: 2}
+          speakerName: 
+          text: Abstract concepts have an advantage over Simple concepts. Twice the
+            damage.
+          duration: 5.25
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+      - type: 0
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 11400000, guid: c3e64c97bdf51dc37bfd93cf40728166, type: 2}
+          speakerName: 
+          text: SO I HIT HARDER?! EVEN BETTER!!!
+          duration: 3.1
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+      - type: 1
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 2
+        guideSpeaker: Noz
+        guideMessage: Switch to Warlock. Abstract beats Simple.
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 11400000, guid: c3e64c97bdf51dc37bfd93cf40728166, type: 2}
+        replacement: {fileID: 0}
+        value: 0
+    - note: '2i Cashino and Trady buff Tren: the loop won''t end'
+      trigger: 1
+      enemy: {fileID: 0}
+      value: 8
+      fallbackSeconds: 0
+      actions:
+      - type: 5
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 11400000, guid: 104adaac47317c41da5601da3eba971e, type: 2}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 3
+      - type: 0
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 11400000, guid: f84f736e81305891196beccef0305ec9, type: 2}
+          speakerName: 
+          text: Every loss is just another opportunity for a better investment.
+          duration: 4.65
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+      - type: 0
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: Fajar
+          text: This is never going to end, is it?
+          duration: 3.2
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+    - note: 2j Noz teaches the Annihilator
+      trigger: 1
+      enemy: {fileID: 0}
+      value: 3
+      fallbackSeconds: 0
+      actions:
+      - type: 0
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 11400000, guid: f030c5b604997dacfaea867d37529fce, type: 2}
+          speakerName: 
+          text: Your Majesty, you can manifest your authority directly.
+          duration: 4.25
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+      - type: 0
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 11400000, guid: f030c5b604997dacfaea867d37529fce, type: 2}
+          speakerName: 
+          text: Choose a hierarchy, and your attack will follow it.
+          duration: 4.05
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+      - type: 1
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 3
+        guideSpeaker: Noz
+        guideMessage: Manifest your authority.
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+      - type: 1
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 4
+        guideSpeaker: Noz
+        guideMessage: Tren is Simple. Choose ABSTRACT.
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+    - note: 2k The loop breaks
+      trigger: 1
+      enemy: {fileID: 0}
+      value: 2
+      fallbackSeconds: 0
+      actions:
+      - type: 0
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: Fajar
+          text: ...So that's what it feels like.
+          duration: 3.1
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+      - type: 3
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 11400000, guid: 104adaac47317c41da5601da3eba971e, type: 2}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+      - type: 3
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 11400000, guid: 468bb10421e21b082a87dbf733f42bc4, type: 2}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+      - type: 5
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 11400000, guid: 104adaac47317c41da5601da3eba971e, type: 2}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0.1
+      - type: 5
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 11400000, guid: 468bb10421e21b082a87dbf733f42bc4, type: 2}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0.3
+  - type: 0
+    lines:
+    - style: 1
+      speaker: {fileID: 0}
+      speakerName: 
+      rightSide: 0
+      label: 
+      heading: 
+      text: The opponents retreat.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 11400000, guid: c3e64c97bdf51dc37bfd93cf40728166, type: 2}
+      speakerName: 
+      rightSide: 0
+      label: 
+      heading: 
+      text: THAT WAS GREAT! LET'S DO IT AGAIN SOMETIME!
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 0}
+      speakerName: Fajar
+      rightSide: 0
+      label: 
+      heading: 
+      text: I'd rather not.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 11400000, guid: c3e64c97bdf51dc37bfd93cf40728166, type: 2}
+      speakerName: 
+      rightSide: 0
+      label: 
+      heading: 
+      text: YOU KNOW WHAT? I LIKE YOU! I'LL BE SEEING YOU AROUND!
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 1
+      speaker: {fileID: 0}
+      speakerName: 
+      rightSide: 0
+      label: 
+      heading: 
+      text: Warlock leaves.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 11400000, guid: e5a4c2003775679f7b6197557d77e1fb, type: 2}
+      speakerName: 
+      rightSide: 0
+      label: 
+      heading: 
+      text: FINALLY!!! MY SPOT IS BACK!!!
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 11400000, guid: f030c5b604997dacfaea867d37529fce, type: 2}
+      speakerName: 
+      rightSide: 0
+      label: 
+      heading: 
+      text: Your authority is extraordinary, Your Majesty. But remember, it is not
+        something to use carelessly.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 11400000, guid: 2427568e74d898eb2a009073ab81c9c4, type: 2}
+      speakerName: 
+      rightSide: 0
+      label: 
+      heading: 
+      text: I'll come with you. Someone has to keep this group alive.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 11400000, guid: f84f736e81305891196beccef0305ec9, type: 2}
+      speakerName: 
+      rightSide: 1
+      label: 
+      heading: 
+      text: Well, well. Look who's still standing!
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 11400000, guid: f84f736e81305891196beccef0305ec9, type: 2}
+      speakerName: 
+      rightSide: 1
+      label: 
+      heading: 
+      text: You seem to be in need of supplies. Come by my shop. Consider it an investment
+        in a potential future customer.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 11400000, guid: 8dd8fff2790dd37228cfea376b6e24d5, type: 2}
+      speakerName: 
+      rightSide: 1
+      label: 
+      heading: 
+      text: AND COME VISIT THE GACHA!!! I'LL GIVE YOU FREE GEMS!!! ENOUGH FOR A 10x
+        PULL!!!
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 11400000, guid: f84f736e81305891196beccef0305ec9, type: 2}
+      speakerName: 
+      rightSide: 1
+      label: 
+      heading: 
+      text: For now.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 0}
+      speakerName: Fajar
+      rightSide: 0
+      label: 
+      heading: 
+      text: I heard that.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 11400000, guid: f030c5b604997dacfaea867d37529fce, type: 2}
+      speakerName: 
+      rightSide: 0
+      label: 
+      heading: 
+      text: There is one more thing, Your Majesty. Your daily assignments.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 0}
+      speakerName: Fajar
+      rightSide: 0
+      label: 
+      heading: 
+      text: ...There's more?
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 11400000, guid: f030c5b604997dacfaea867d37529fce, type: 2}
+      speakerName: 
+      rightSide: 0
+      label: 
+      heading: 
+      text: I'm afraid so.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    level: {fileID: 0}
+    team: []
+    scriptedLoss: 0
+    scriptedLossSeconds: 45
+    battleToasts: []
+    events: []
+  background: {fileID: 5291437818912269135, guid: 8839eba03a7528360a597f1d71a1b2df,
     type: 3}
   storyRewards: []
-  rewardEntries: []
-  nextStory: {fileID: 11400000, guid: 621f00404863a5dbea20debba0833bf5, type: 2}
+  rewardEntries:
+  - reward: {fileID: 11400000, guid: 2427568e74d898eb2a009073ab81c9c4, type: 2}
+    amount: 1
+  - reward: {fileID: 11400000, guid: ca045a363525551379ed4a6e01ed1d9d, type: 2}
+    amount: 2000
+  - reward: {fileID: 11400000, guid: 6134dd6d0ecfb3b96b55175db641717b, type: 2}
+    amount: 10
+  - reward: {fileID: 11400000, guid: e442fae7597d100deac5d91e425d4f49, type: 2}
+    amount: 10
+  - reward: {fileID: 11400000, guid: 17e3c74c9b42ed40e87e4ac4008bf67e, type: 2}
+    amount: 10
+  - reward: {fileID: 11400000, guid: ca045a363525551379ed4a6e01ed1d9d, type: 2}
+    amount: 5000
+  - reward: {fileID: 11400000, guid: f7f10a0a4c87a2d5892f1a7d6bdb4663, type: 2}
+    amount: 20
+  - reward: {fileID: 11400000, guid: 7b1e503074c0e22ba8291973dc096bc4, type: 2}
+    amount: 20
+  - reward: {fileID: 11400000, guid: 35922ea8f99da01adb6e1fb0f904baab, type: 2}
+    amount: 20
+  - reward: {fileID: 11400000, guid: 5d81f2fa6903ec7078955ac2c89b06b1, type: 2}
+    amount: 1600
+  - reward: {fileID: 11400000, guid: 5d81f2fa6903ec7078955ac2c89b06b1, type: 2}
+    amount: 300
+  nextStory: {fileID: 11400000, guid: c2303977e22bd8bb7b781ef76466a4df, type: 2}
   afterScene: {fileID: 0}
   afterSceneToasts: []
   afterGachaPullToasts: []
@@ -357,4 +1142,4 @@ MonoBehaviour:
   afterActionToasts: []
   followUpLines: []
   timeLimitSeconds: 600
-  storyMusic: {fileID: 11400000, guid: f680c4805bb4409a0bcbf080bf857926, type: 2}
+  storyMusic: {fileID: 11400000, guid: 540c3b832df087d4e9021dfd0b105df5, type: 2}

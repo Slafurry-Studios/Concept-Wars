@@ -9,7 +9,9 @@ public static class StoryProgress
 {
     public static bool IsCompleted(StoryData story, PlayerSystem player) =>
         story != null && player != null && player.IsPlayerDataLoaded &&
-        !string.IsNullOrWhiteSpace(story.StoryId) && player.IsLevelCompleted(story.StoryId);
+        !string.IsNullOrWhiteSpace(story.StoryId) &&
+        (player.IsLevelCompleted(story.StoryId) ||
+         (StorySystem.Instance != null && StorySystem.Instance.IsChapterCompleted(story)));
 
     public static bool IsUnlocked(StoryData story, PlayerSystem player)
     {

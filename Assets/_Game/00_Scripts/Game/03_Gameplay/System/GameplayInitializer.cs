@@ -203,6 +203,16 @@ public class GameplayInitializer : MonoBehaviour
         return initializedCharacters[index];
     }
 
+    /// <summary>Story battles: a new character takes over a team slot mid-battle.</summary>
+    public void ReplaceCharacter(int index, GameObject instance, Character character)
+    {
+        if (index < 0 || index >= characterInstances.Count)
+            return;
+
+        characterInstances[index] = instance;
+        initializedCharacters[index] = character;
+    }
+
     public void ClearCharacters()
     {
         foreach (GameObject instance in characterInstances)

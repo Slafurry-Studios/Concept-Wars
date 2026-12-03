@@ -12,12 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4877fb6ffc62fe90d83c8e4d3d4cb55f, type: 3}
   m_Name: 01_Chapter1
   m_EditorClassIdentifier: Assembly-CSharp::StoryData
-  storyId: story_main_01
-  storyName: A Button I Shouldn't Have Clicked
-  storyDescription: A freelance job, an empty token budget, and one very suspicious
-    button.
+  storyId: story_tut_01
+  storyName: First Contact
+  storyDescription: Ei-Pi finds the new King, and Anon becomes his first target.
   chapterLabel: CHAPTER 1
-  previousStory: {fileID: 11400000, guid: c41e8e45ffb5a5e7dabe474018348ef2, type: 2}
+  previousStory: {fileID: 11400000, guid: 2308b242a5c16354e952369bdcc1e1e6, type: 2}
   requiredLevel: {fileID: 0}
   storyPrefab: {fileID: 0}
   segments:
@@ -29,71 +28,99 @@ MonoBehaviour:
       rightSide: 0
       label: 
       heading: 
-      text: A computer monitor illuminates a dimly lit room.
+      text: A small figure approaches Fajar at incredible speed.
       blackScreen: 0
       background: {fileID: 0}
       effect: 0
-    - style: 1
-      speaker: {fileID: 0}
+    - style: 0
+      speaker: {fileID: 11400000, guid: e5a4c2003775679f7b6197557d77e1fb, type: 2}
       speakerName: 
       rightSide: 0
       label: 
       heading: 
-      text: Fajar is sitting at his desk, working on a freelance programming project.
-        A code editor, a browser, project documentation and an AI coding assistant
-        are all open.
+      text: HEEEEEEEEEEEEEEEEY!!! NEW KING!!! FINALLYYYY!!!
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 11400000, guid: e5a4c2003775679f7b6197557d77e1fb, type: 2}
+      speakerName: 
+      rightSide: 0
+      label: 
+      heading: 
+      text: I'M EIPI!!! YOUR HANDHELD INFORMATION DEVICE!!!
       blackScreen: 0
       background: {fileID: 0}
       effect: 0
     - style: 0
       speaker: {fileID: 0}
-      speakerName: AI Assistant
+      speakerName: Fajar
+      rightSide: 0
+      label: 
+      heading: 
+      text: Handheld what?
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 11400000, guid: e5a4c2003775679f7b6197557d77e1fb, type: 2}
+      speakerName: 
+      rightSide: 0
+      label: 
+      heading: 
+      text: YOU KNOW HOW TO USE A PHONE RIGHT??? THAT'S ALL I NEED!!! TO HELP YOU
+        SURVIVE!!!
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 11400000, guid: e5a4c2003775679f7b6197557d77e1fb, type: 2}
+      speakerName: 
+      rightSide: 0
+      label: 
+      heading: 
+      text: THAT'S ANON!!! HE'S THE BLACK ONE!!! JUST SHOOT HIM!!! PROBABLY!!!
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 11400000, guid: c56d01f7147e2fe3bb19ffecd321267b, type: 2}
+      speakerName: 
       rightSide: 1
       label: 
       heading: 
-      text: I've completed the requested changes. Would you like me to review the
-        implementation?
+      text: Wait... why are you looking at me?
       blackScreen: 0
       background: {fileID: 0}
       effect: 0
     - style: 0
-      speaker: {fileID: 0}
-      speakerName: Fajar
+      speaker: {fileID: 11400000, guid: e5a4c2003775679f7b6197557d77e1fb, type: 2}
+      speakerName: 
       rightSide: 0
       label: 
       heading: 
-      text: Yeah, check if there are any obvious problems.
+      text: WE HAVE A NEW KING!!! HE NEEDS A TARGET!!!
       blackScreen: 0
       background: {fileID: 0}
       effect: 0
     - style: 0
-      speaker: {fileID: 0}
-      speakerName: AI Assistant
+      speaker: {fileID: 11400000, guid: c56d01f7147e2fe3bb19ffecd321267b, type: 2}
+      speakerName: 
       rightSide: 1
       label: 
       heading: 
-      text: I've identified several potential improvements...
+      text: I JUST ESCAPED AFTER GETTING BEATEN UP BY SAINZ AND NAWLEG! CAN'T I HAVE
+        A BREAK?!
       blackScreen: 0
       background: {fileID: 0}
       effect: 0
-    - style: 1
-      speaker: {fileID: 0}
+    - style: 0
+      speaker: {fileID: 11400000, guid: e5a4c2003775679f7b6197557d77e1fb, type: 2}
       speakerName: 
       rightSide: 0
       label: 
       heading: 
-      text: The response suddenly stops.
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: AI Assistant
-      rightSide: 1
-      label: 
-      heading: 
-      text: You've reached your current usage limit. Please wait until your quota
-        resets.
+      text: PERFECT!!! YOU'RE ALREADY WARMED UP!!!
       blackScreen: 0
       background: {fileID: 0}
       effect: 0
@@ -103,220 +130,18 @@ MonoBehaviour:
       rightSide: 0
       label: 
       heading: 
-      text: ...
+      text: ...Is everyone here like this?
       blackScreen: 0
       background: {fileID: 0}
       effect: 0
     - style: 0
-      speaker: {fileID: 0}
-      speakerName: Fajar
-      rightSide: 0
-      label: 
-      heading: 
-      text: You've got to be kidding me.
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 1
-      speaker: {fileID: 0}
+      speaker: {fileID: 11400000, guid: e5a4c2003775679f7b6197557d77e1fb, type: 2}
       speakerName: 
       rightSide: 0
       label: 
       heading: 
-      text: Fajar checks his remaining quota.
+      text: PRETTY MUCH!!!
       blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Fajar
-      rightSide: 0
-      label: 
-      heading: 
-      text: I still have work to do. And the deadline isn't going to wait.
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Fajar
-      rightSide: 0
-      label: 
-      heading: 
-      text: Whatever. I'll just do it manually.
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 1
-      speaker: {fileID: 0}
-      speakerName: 
-      rightSide: 0
-      label: 
-      heading: 
-      text: He closes the AI assistant and returns to his code editor. He reviews
-        the implementation, fixes small mistakes, and writes the missing parts himself.
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 1
-      speaker: {fileID: 0}
-      speakerName: 
-      rightSide: 0
-      label: 
-      heading: 
-      text: A notification appears.
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Fajar
-      rightSide: 0
-      label: 
-      heading: 
-      text: Hm?
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 1
-      speaker: {fileID: 0}
-      speakerName: 
-      rightSide: 0
-      label: 
-      heading: 
-      text: He opens a new assignment. It contains several unfamiliar instructions
-        and an unusual interface.
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Fajar
-      rightSide: 0
-      label: 
-      heading: 
-      text: This is supposed to be part of the project?
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Fajar
-      rightSide: 0
-      label: 
-      heading: 
-      text: There's barely any explanation.
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Fajar
-      rightSide: 0
-      label: 
-      heading: 
-      text: What's this button for?
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Fajar
-      rightSide: 0
-      label: 
-      heading: 
-      text: Maybe it's some kind of initialization function.
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Fajar
-      rightSide: 0
-      label: 
-      heading: 
-      text: Well, I should probably know what it does before clicking it.
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 1
-      speaker: {fileID: 0}
-      speakerName: 
-      rightSide: 0
-      label: 
-      heading: 
-      text: A few seconds pass.
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Fajar
-      rightSide: 0
-      label: 
-      heading: 
-      text: ...Eh. Let's see.
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 1
-      speaker: {fileID: 0}
-      speakerName: 
-      rightSide: 0
-      label: 
-      heading: 
-      text: Click.
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 1
-      speaker: {fileID: 0}
-      speakerName: 
-      rightSide: 0
-      label: 
-      heading: 
-      text: The screen freezes. A strange distortion spreads across the monitor.
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 2
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Fajar
-      rightSide: 0
-      label: 
-      heading: 
-      text: Wait, what?
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 0
-    - style: 1
-      speaker: {fileID: 0}
-      speakerName: 
-      rightSide: 0
-      label: 
-      heading: 
-      text: The screen flashes white.
-      blackScreen: 0
-      background: {fileID: 0}
-      effect: 1
-    - style: 0
-      speaker: {fileID: 0}
-      speakerName: Fajar
-      rightSide: 0
-      label: 
-      heading: 
-      text: ...Hello?
-      blackScreen: 1
-      background: {fileID: 0}
-      effect: 0
-    - style: 1
-      speaker: {fileID: 0}
-      speakerName: 
-      rightSide: 0
-      label: 
-      heading: 
-      text: Silence.
-      blackScreen: 1
       background: {fileID: 0}
       effect: 0
     level: {fileID: 0}
@@ -324,10 +149,549 @@ MonoBehaviour:
     scriptedLoss: 0
     scriptedLossSeconds: 45
     battleToasts: []
-  background: {fileID: 0}
+    events: []
+  - type: 1
+    lines: []
+    level: {fileID: 11400000, guid: bb61cfd68cb914be5945cddd5d81985c, type: 2}
+    team:
+    - {fileID: 11400000, guid: e5a4c2003775679f7b6197557d77e1fb, type: 2}
+    - {fileID: 11400000, guid: f030c5b604997dacfaea867d37529fce, type: 2}
+    scriptedLoss: 0
+    scriptedLossSeconds: 45
+    battleToasts: []
+    events:
+    - note: '1a start: Noz benched, nobody can fall yet, move guide'
+      trigger: 0
+      enemy: {fileID: 0}
+      value: 0
+      fallbackSeconds: 0
+      actions:
+      - type: 8
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 11400000, guid: f030c5b604997dacfaea867d37529fce, type: 2}
+        replacement: {fileID: 0}
+        value: 0
+      - type: 6
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0.3
+      - type: 3
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 11400000, guid: 416917cd354f001f797e31764edabcbd, type: 2}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0.03
+      - type: 0
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 11400000, guid: e5a4c2003775679f7b6197557d77e1fb, type: 2}
+          speakerName: 
+          text: DODGE THE BULLETS!!! I'LL DO THE SHOOTING!!!
+          duration: 3.7
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+      - type: 1
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 0
+        guideSpeaker: Ei-Pi
+        guideMessage: Move with WASD or the arrow keys. Ei-Pi shoots on her own.
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+    - note: 1b EX guide
+      trigger: 1
+      enemy: {fileID: 0}
+      value: 4
+      fallbackSeconds: 0
+      actions:
+      - type: 1
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: Ei-Pi
+        guideMessage: THIS IS MY SPECIAL MOVE!!! Use Ei-Pi's EX Skill.
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+    - note: '1c Anon falls, gets back up at full health and tougher (phase 2: takes
+        1/3 damage)'
+      trigger: 2
+      enemy: {fileID: 11400000, guid: 416917cd354f001f797e31764edabcbd, type: 2}
+      value: 0
+      fallbackSeconds: 0
+      actions:
+      - type: 0
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 11400000, guid: e5a4c2003775679f7b6197557d77e1fb, type: 2}
+          speakerName: 
+          text: WE WON!!!
+          duration: 2.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+      - type: 0
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 11400000, guid: c56d01f7147e2fe3bb19ffecd321267b, type: 2}
+          speakerName: 
+          text: NOPE!!! I'M OUT OF HERE!!!
+          duration: 2.8
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+      - type: 3
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 11400000, guid: 416917cd354f001f797e31764edabcbd, type: 2}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0.9
+      - type: 4
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 11400000, guid: 416917cd354f001f797e31764edabcbd, type: 2}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 1
+      - type: 5
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 11400000, guid: 416917cd354f001f797e31764edabcbd, type: 2}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 3
+      - type: 0
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 11400000, guid: e5a4c2003775679f7b6197557d77e1fb, type: 2}
+          speakerName: 
+          text: HE'S RUNNING AWAY!!! DON'T LET HIM ESCAPE!!!
+          duration: 3.7
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+    - note: '1e phase 2 under way: Noz arrives, switch guide'
+      trigger: 1
+      enemy: {fileID: 0}
+      value: 3
+      fallbackSeconds: 0
+      actions:
+      - type: 0
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 11400000, guid: e5a4c2003775679f7b6197557d77e1fb, type: 2}
+          speakerName: 
+          text: OKAY THAT'S A LOT OF BULLETS!!!
+          duration: 3.05
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+      - type: 9
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 11400000, guid: f030c5b604997dacfaea867d37529fce, type: 2}
+        replacement: {fileID: 0}
+        value: 0
+      - type: 0
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 11400000, guid: f030c5b604997dacfaea867d37529fce, type: 2}
+          speakerName: 
+          text: I'm sorry for being late, Your Majesty. We will attack that black
+            one again.
+          duration: 5.3
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+      - type: 0
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 11400000, guid: c56d01f7147e2fe3bb19ffecd321267b, type: 2}
+          speakerName: 
+          text: WAIT, WHAT?! I THOUGHT YOU WERE HERE TO HELP ME?!
+          duration: 3.95
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+      - type: 0
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 11400000, guid: f030c5b604997dacfaea867d37529fce, type: 2}
+          speakerName: 
+          text: I'm afraid not.
+          duration: 2.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+      - type: 1
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 2
+        guideSpeaker: Noz
+        guideMessage: A Support doesn't need to stay on the field. My help remains
+          after you switch. Switch to Noz.
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 11400000, guid: f030c5b604997dacfaea867d37529fce, type: 2}
+        replacement: {fileID: 0}
+        value: 0
+    - note: '1f after the switch: Anon can fall for real'
+      trigger: 1
+      enemy: {fileID: 0}
+      value: 1
+      fallbackSeconds: 0
+      actions:
+      - type: 3
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 11400000, guid: 416917cd354f001f797e31764edabcbd, type: 2}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+  - type: 0
+    lines:
+    - style: 1
+      speaker: {fileID: 0}
+      speakerName: 
+      rightSide: 0
+      label: 
+      heading: 
+      text: Anon lies face-down on the ground.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 0}
+      speakerName: Fajar
+      rightSide: 0
+      label: 
+      heading: 
+      text: You really don't have much luck, do you?
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 11400000, guid: c56d01f7147e2fe3bb19ffecd321267b, type: 2}
+      speakerName: 
+      rightSide: 1
+      label: 
+      heading: 
+      text: STOP TALKING TO ME!!!
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 0}
+      speakerName: Fajar
+      rightSide: 0
+      label: 
+      heading: 
+      text: ...So, who are you?
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 11400000, guid: f030c5b604997dacfaea867d37529fce, type: 2}
+      speakerName: 
+      rightSide: 0
+      label: 
+      heading: 
+      text: Noz. I was supposed to guide you through the basics of Concept Clash.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 11400000, guid: e5a4c2003775679f7b6197557d77e1fb, type: 2}
+      speakerName: 
+      rightSide: 0
+      label: 
+      heading: 
+      text: NOZ!!! YOU WERE LATE!!!
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 11400000, guid: f030c5b604997dacfaea867d37529fce, type: 2}
+      speakerName: 
+      rightSide: 0
+      label: 
+      heading: 
+      text: I'm aware.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 0}
+      speakerName: Fajar
+      rightSide: 0
+      label: 
+      heading: 
+      text: So I can switch between characters?
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 11400000, guid: f030c5b604997dacfaea867d37529fce, type: 2}
+      speakerName: 
+      rightSide: 0
+      label: 
+      heading: 
+      text: Correct. Provided the switching cooldown has finished.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 11400000, guid: e5a4c2003775679f7b6197557d77e1fb, type: 2}
+      speakerName: 
+      rightSide: 0
+      label: 
+      heading: 
+      text: AND YOU CAN SWITCH BACK TO ME WHENEVER YOU WANT!!!
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 11400000, guid: f030c5b604997dacfaea867d37529fce, type: 2}
+      speakerName: 
+      rightSide: 0
+      label: 
+      heading: 
+      text: You learn quickly. I will stay by your side.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 0}
+      speakerName: Fajar
+      rightSide: 0
+      label: 
+      heading: 
+      text: Thanks. I could use someone who explains things properly.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 11400000, guid: e5a4c2003775679f7b6197557d77e1fb, type: 2}
+      speakerName: 
+      rightSide: 0
+      label: 
+      heading: 
+      text: HEY!!!
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    - style: 0
+      speaker: {fileID: 11400000, guid: c56d01f7147e2fe3bb19ffecd321267b, type: 2}
+      speakerName: 
+      rightSide: 1
+      label: 
+      heading: 
+      text: I'm going home. Wherever that is.
+      blackScreen: 0
+      background: {fileID: 0}
+      effect: 0
+    level: {fileID: 0}
+    team: []
+    scriptedLoss: 0
+    scriptedLossSeconds: 45
+    battleToasts: []
+    events: []
+  background: {fileID: -7377295934022830490, guid: 19247b60b0e7d1b67a7879c075e62f0a,
+    type: 3}
   storyRewards: []
-  rewardEntries: []
-  nextStory: {fileID: 11400000, guid: 47b7920ce3ed0536288f9dc6be308054, type: 2}
+  rewardEntries:
+  - reward: {fileID: 11400000, guid: e5a4c2003775679f7b6197557d77e1fb, type: 2}
+    amount: 1
+  - reward: {fileID: 11400000, guid: f030c5b604997dacfaea867d37529fce, type: 2}
+    amount: 1
+  nextStory: {fileID: 11400000, guid: 87f2678c237ec3b8bb993dc939144c23, type: 2}
   afterScene: {fileID: 0}
   afterSceneToasts: []
   afterGachaPullToasts: []
@@ -335,4 +699,4 @@ MonoBehaviour:
   afterActionToasts: []
   followUpLines: []
   timeLimitSeconds: 600
-  storyMusic: {fileID: 11400000, guid: f680c4805bb4409a0bcbf080bf857926, type: 2}
+  storyMusic: {fileID: 11400000, guid: 26db864fe6bd0e8fcadcf2d09fb71af5, type: 2}

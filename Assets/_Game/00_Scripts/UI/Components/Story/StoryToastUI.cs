@@ -31,6 +31,100 @@ public class StoryToastUI : MonoBehaviour
     private Coroutine toastRoutine;
     private Coroutine bannerRoutine;
 
+    /// <summary>True while a toast is showing or waiting in line.</summary>
+    public bool IsBusy => toastRoutine != null || queue.Count > 0 || priority.Count > 0;
+
+    /// <summary>
+    /// A copy of the toast panel (frame, portrait, name, message) under
+    /// <paramref name="parent"/>, filled with the line and fully visible.
+    /// Lets other overlays (tutorial guides) speak in the same style.
+    /// </summary>
+    public RectTransform CreatePanelCopy(Transform parent, StoryToastLine line)
+    {
+        if (toastGroup == null)
+            return null;
+
+        GameObject copy = Instantiate(toastGroup.gameObject, parent, false);
+        copy.name = "SpeakerPanel";
+        copy.SetActive(true);
+
+        CanvasGroup group = copy.GetComponent<CanvasGroup>();
+        group.alpha = 1f;
+        group.blocksRaycasts = false;
+        group.interactable = false;
+
+        TMP_Text name = FindChild<TMP_Text>(copy.transform, speakerNameText);
+        TMP_Text message = FindChild<TMP_Text>(copy.transform, messageText);
+        Image icon = FindChild<Image>(copy.transform, speakerIcon);
+
+        CharacterData speaker = StorySystem.Instance != null
+            ? StorySystem.Instance.ResolveSpeaker(line.speaker, line.speakerName)
+            : line.speaker;
+        Sprite sprite = speaker != null ? speaker.Icon : null;
+
+        if (name != null)
+            name.text = line.DisplayName;
+
+        if (message != null)
+            message.text = line.text;
+
+        if (icon != null)
+        {
+            icon.sprite = sprite;
+            icon.preserveAspect = true;
+            icon.enabled = sprite != null;
+        }
+
+        // No portrait or no name: let the text take the room.
+        if (sprite == null)
+        {
+            Shift(name, 70f);
+            Shift(message, 70f);
+        }
+
+        if (name != null && string.IsNullOrEmpty(name.text) && message != null)
+        {
+            RectTransform r = message.rectTransform;
+            r.anchoredPosition += new Vector2(0f, 20f);
+            r.sizeDelta += new Vector2(0f, 20f);
+        }
+
+        return (RectTransform)copy.transform;
+    }
+
+    private static void Shift(TMP_Text text, float left)
+    {
+        if (text == null)
+            return;
+
+        RectTransform r = text.rectTransform;
+        r.anchoredPosition -= new Vector2(left, 0f);
+        r.sizeDelta += new Vector2(left, 0f);
+    }
+
+    // The copy's counterpart of one of the original panel's parts, found by its path.
+    private T FindChild<T>(Transform copyRoot, Component original) where T : Component
+    {
+        if (original == null)
+            return null;
+
+        string path = original.transform == toastGroup.transform
+            ? string.Empty
+            : GetPath(toastGroup.transform, original.transform);
+        Transform found = string.IsNullOrEmpty(path) ? copyRoot : copyRoot.Find(path);
+        return found != null ? found.GetComponent<T>() : null;
+    }
+
+    private static string GetPath(Transform root, Transform child)
+    {
+        string path = child.name;
+
+        for (Transform t = child.parent; t != null && t != root; t = t.parent)
+            path = t.name + "/" + path;
+
+        return path;
+    }
+
     private void Awake()
     {
         SetGroup(toastGroup, 0f);

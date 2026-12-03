@@ -18,6 +18,17 @@ public class OnboardingLauncher : MonoBehaviour
 
     private void Start()
     {
+        if (FeatureLocks.Enabled)
+        {
+            FeatureLockButton.Apply("01_StartBtn", GameFeature.Combat);
+            FeatureLockButton.Apply("UnitBtn", GameFeature.Units);
+            FeatureLockButton.Apply("GachaBtn", GameFeature.Gacha);
+            FeatureLockButton.Apply("ShopBtn", GameFeature.Shop);
+            FeatureLockButton.Apply("ObjectiveBtn", GameFeature.Objectives);
+            FeatureLockButton.Apply("BundleBtn", GameFeature.Bundle);
+            FeatureLockButton.Apply("StoryBtn", GameFeature.Story);
+        }
+
         playerSystem = PlayerSystem.Instance;
 
         if (playerSystem == null)
@@ -69,7 +80,8 @@ public class OnboardingLauncher : MonoBehaviour
     // Onboarding done but no stage played yet: point at COMBAT.
     private void PointToCombat()
     {
-        if (launched || StageSelectTutorial.IsDone)
+        // With feature locks, MenuTutorial walks the player to COMBAT instead.
+        if (launched || StageSelectTutorial.IsDone || FeatureLocks.Enabled)
             return;
 
         launched = true;

@@ -223,6 +223,24 @@ public class CharacterLifeController : MonoBehaviour
         return true;
     }
 
+    /// <summary>
+    /// Story battles: the slot now holds a different character. The arrays are
+    /// shared with the switcher and already point at it; move the death hook.
+    /// </summary>
+    public void Rebind(int index, Health oldHealth)
+    {
+        if (!IsInitialized || index < 0 || index >= CharacterCount || deathCallbacks == null)
+            return;
+
+        if (oldHealth != null && deathCallbacks[index] != null)
+            oldHealth.OnDeath -= deathCallbacks[index];
+
+        deathCallbacks[index] = () => MarkDefeated(index);
+
+        if (healths[index] != null)
+            healths[index].OnDeath += deathCallbacks[index];
+    }
+
     public bool CanRevive(int index)
     {
         if (!IsInitialized ||
