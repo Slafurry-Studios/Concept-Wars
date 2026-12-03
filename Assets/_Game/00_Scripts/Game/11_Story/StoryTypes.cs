@@ -158,12 +158,14 @@ public enum BattleEventTrigger
     /// <summary>Every Enemy of this kind seen so far is gone.</summary>
     EnemyDefeated,
     /// <summary>The fielded teammate's HP is at or under Value (0-1).</summary>
-    ActiveHpBelow
+    ActiveHpBelow,
+    /// <summary>The player's Annihilator manifestation is on the field.</summary>
+    AnnihilatorActive
 }
 
 public enum BattleActionType
 {
-    /// <summary>Shows Toast. Doesn't wait.</summary>
+    /// <summary>Shows Toast and waits until it has been read.</summary>
     Toast,
     /// <summary>Tutorial guide (pause, darken, blink the target). Waits until the player does it.</summary>
     Guide,
@@ -186,7 +188,11 @@ public enum BattleActionType
     /// <summary>Replacement takes over Character's slot, on the field if Character was.</summary>
     Replace,
     /// <summary>Waits Value seconds (game time).</summary>
-    Wait
+    Wait,
+    /// <summary>The Enemy is defeated for real (HP to 0, death animation), then a fresh one spawns in its place with Value (0-1) of its max HP (0 = full). Toast, if set, is said in between.</summary>
+    RespawnEnemy,
+    /// <summary>The Enemy is defeated outright (HP to 0).</summary>
+    KillEnemy
 }
 
 /// <summary>Which control a Guide action teaches.</summary>

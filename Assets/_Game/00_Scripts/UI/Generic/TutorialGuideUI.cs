@@ -51,6 +51,16 @@ public class TutorialGuideUI : MonoBehaviour
     private bool done;
     private Button targetButton;
     private float shownAt;
+    private bool hadTarget;
+    private float targetGoneFor;
+
+    /// <summary>Saves a guide as seen without showing it (the player already did the action).</summary>
+    public static void MarkSeen(string id)
+    {
+        PlayerSystem player = PlayerSystem.Instance;
+        if (!string.IsNullOrEmpty(id) && player != null && player.IsPlayerDataLoaded && !player.IsLevelCompleted("guide_" + id))
+            player.CompleteLevel("guide_" + id);
+    }
 
     public static bool HasSeen(string id)
     {
@@ -79,6 +89,11 @@ public class TutorialGuideUI : MonoBehaviour
     private void Begin(GuideStep guide)
     {
         step = guide;
+
+        // Nothing to press and nothing to wait for: never leave the player stuck behind it.
+        if (step.Target == null && step.DoneWhen == null && !step.Key.HasValue)
+            step.TapToContinue = true;
+
         canvas = GetComponent<Canvas>();
         root = (RectTransform)transform;
 
@@ -119,13 +134,16 @@ public class TutorialGuideUI : MonoBehaviour
 
         shownAt = Time.unscaledTime;
 
+        // Pressing the target always ends the step (DoneWhen can end it earlier).
         // Tap-to-continue steps only explain: pressing the target isn't the action.
-        if (step.Target != null && step.DoneWhen == null && !step.TapToContinue)
+        if (step.Target != null && !step.TapToContinue)
         {
             targetButton = step.Target.GetComponentInParent<Button>();
             if (targetButton != null)
                 targetButton.onClick.AddListener(Finish);
         }
+
+        hadTarget = step.Target != null;
 
         if (step.PauseGame)
             Pause.On(PauseKey);
@@ -199,6 +217,16 @@ public class TutorialGuideUI : MonoBehaviour
 
         if (step.DoneWhen != null && step.DoneWhen())
             Finish();
+
+        // The thing it points at went away (the player got there first): the step is moot.
+        if (hadTarget)
+        {
+            bool gone = step.Target == null || !step.Target.gameObject.activeInHierarchy;
+            targetGoneFor = gone ? targetGoneFor + Time.unscaledDeltaTime : 0f;
+
+            if (targetGoneFor > 0.3f)
+                Finish();
+        }
 
         // A short grace period so the tap that opened the screen doesn't skip the explanation.
         if (step.TapToContinue && Time.unscaledTime - shownAt > 0.6f && TappedThisFrame())
