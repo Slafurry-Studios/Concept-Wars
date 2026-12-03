@@ -152,7 +152,8 @@ public class MenuTutorial : MonoBehaviour
 
     private IEnumerator Gacha()
     {
-        yield return Guide("Cashino", "Pull 10 times!!!", Button("Gacha10xBtn"));
+        // Each step also ends if the player already got ahead of it.
+        yield return Guide("Cashino", "Pull 10 times!!!", Button("Gacha10xBtn"), () => Button("ConfirmBtn") != null || Flag(GachaDone));
         yield return WaitFor(() => Button("ConfirmBtn") != null, 3f);
         yield return Guide("Cashino", "CONFIRM IT!!! DON'T BE SHY!!!", Button("ConfirmBtn"), () => Flag(GachaDone));
         yield return WaitFor(() => Flag(GachaDone), 30f);
@@ -170,9 +171,10 @@ public class MenuTutorial : MonoBehaviour
 
     private IEnumerator Shop()
     {
-        yield return Guide("Trady", "Coin items are on this tab.", Button("Shop_2"));
+        yield return Guide("Trady", "Coin items are on this tab.", Button("Shop_2"), () => ConfirmBuyButton() != null || Flag(ShopDone));
         yield return new WaitForSecondsRealtime(0.3f);
-        yield return Guide("Trady", "Pick something to buy.", FirstBuyButton());
+        if (!Flag(ShopDone) && ConfirmBuyButton() == null)
+            yield return Guide("Trady", "Pick something to buy.", FirstBuyButton(), () => ConfirmBuyButton() != null || Flag(ShopDone));
         yield return WaitFor(() => ConfirmBuyButton() != null, 3f);
         yield return Guide("Trady", "Confirm the purchase.", ConfirmBuyButton(), () => Flag(ShopDone));
         yield return WaitFor(() => Flag(ShopDone), 30f);

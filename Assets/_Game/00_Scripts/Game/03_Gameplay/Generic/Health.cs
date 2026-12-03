@@ -203,6 +203,22 @@ public class Health : MonoBehaviour, IDamageable
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
     }
 
+    /// <summary>Story battles: defeats a living entity outright (ignores shield, defense and the HP floor).</summary>
+    public void Kill()
+    {
+        if (isDead)
+            return;
+
+        float previous = currentHealth;
+        MinHealth = 0f;
+        currentHealth = 0f;
+
+        OnDamaged?.Invoke();
+        OnAnyDamaged?.Invoke(this, previous);
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
+        Die();
+    }
+
     /// <summary>Story battles: sets HP to a fraction of max on a living entity.</summary>
     public void SetHealthFraction(float fraction)
     {

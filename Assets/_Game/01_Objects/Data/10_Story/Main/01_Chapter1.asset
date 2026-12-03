@@ -305,24 +305,6 @@ MonoBehaviour:
         character: {fileID: 0}
         replacement: {fileID: 0}
         value: 0
-      - type: 0
-        toast:
-          time: 0
-          trigger: 0
-          notBefore: 0
-          speaker: {fileID: 11400000, guid: c56d01f7147e2fe3bb19ffecd321267b, type: 2}
-          speakerName: 
-          text: NOPE!!! I'M OUT OF HERE!!!
-          duration: 2.8
-        guide: 1
-        guideSpeaker: 
-        guideMessage: 
-        hierarchy: 0
-        feature: 0
-        enemy: {fileID: 0}
-        character: {fileID: 0}
-        replacement: {fileID: 0}
-        value: 0
       - type: 3
         toast:
           time: 0
@@ -340,7 +322,7 @@ MonoBehaviour:
         enemy: {fileID: 11400000, guid: 416917cd354f001f797e31764edabcbd, type: 2}
         character: {fileID: 0}
         replacement: {fileID: 0}
-        value: 0.9
+        value: 0.4
       - type: 4
         toast:
           time: 0
@@ -377,6 +359,24 @@ MonoBehaviour:
         character: {fileID: 0}
         replacement: {fileID: 0}
         value: 3
+      - type: 0
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 11400000, guid: c56d01f7147e2fe3bb19ffecd321267b, type: 2}
+          speakerName: 
+          text: NOPE!!! I'M OUT OF HERE!!!
+          duration: 2.8
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 0}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
       - type: 0
         toast:
           time: 0

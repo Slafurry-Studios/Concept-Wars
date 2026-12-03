@@ -238,7 +238,25 @@ MonoBehaviour:
         enemy: {fileID: 11400000, guid: 468bb10421e21b082a87dbf733f42bc4, type: 2}
         character: {fileID: 0}
         replacement: {fileID: 0}
-        value: 0.3
+        value: 0.1
+      - type: 5
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 11400000, guid: 468bb10421e21b082a87dbf733f42bc4, type: 2}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 3
       - type: 0
         toast:
           time: 0
@@ -257,12 +275,72 @@ MonoBehaviour:
         character: {fileID: 0}
         replacement: {fileID: 0}
         value: 0
+    - note: '2a'' Tren is hardly being hit: he gets easier'
+      trigger: 3
+      enemy: {fileID: 11400000, guid: 104adaac47317c41da5601da3eba971e, type: 2}
+      value: 0.6
+      fallbackSeconds: 20
+      actions:
+      - type: 5
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 11400000, guid: 104adaac47317c41da5601da3eba971e, type: 2}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0.5
     - note: 2b Tren falls and comes back on his own
       trigger: 2
       enemy: {fileID: 11400000, guid: 104adaac47317c41da5601da3eba971e, type: 2}
       value: 0
-      fallbackSeconds: 45
+      fallbackSeconds: 0
       actions:
+      - type: 12
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 11400000, guid: 104adaac47317c41da5601da3eba971e, type: 2}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+      - type: 5
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 11400000, guid: 104adaac47317c41da5601da3eba971e, type: 2}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 2
       - type: 0
         toast:
           time: 0
@@ -281,24 +359,6 @@ MonoBehaviour:
         character: {fileID: 0}
         replacement: {fileID: 0}
         value: 0
-      - type: 4
-        toast:
-          time: 0
-          trigger: 0
-          notBefore: 0
-          speaker: {fileID: 0}
-          speakerName: 
-          text: 
-          duration: 4.5
-        guide: 1
-        guideSpeaker: 
-        guideMessage: 
-        hierarchy: 0
-        feature: 0
-        enemy: {fileID: 11400000, guid: 104adaac47317c41da5601da3eba971e, type: 2}
-        character: {fileID: 0}
-        replacement: {fileID: 0}
-        value: 1
       - type: 0
         toast:
           time: 0
@@ -317,48 +377,12 @@ MonoBehaviour:
         character: {fileID: 0}
         replacement: {fileID: 0}
         value: 0
-    - note: 2c Tren knocks the whole party down
+    - note: '2c Tren is back: Fajar despairs'
       trigger: 1
       enemy: {fileID: 0}
       value: 3
       fallbackSeconds: 0
       actions:
-      - type: 6
-        toast:
-          time: 0
-          trigger: 0
-          notBefore: 0
-          speaker: {fileID: 0}
-          speakerName: 
-          text: 
-          duration: 4.5
-        guide: 1
-        guideSpeaker: 
-        guideMessage: 
-        hierarchy: 0
-        feature: 0
-        enemy: {fileID: 0}
-        character: {fileID: 0}
-        replacement: {fileID: 0}
-        value: 0.01
-      - type: 7
-        toast:
-          time: 0
-          trigger: 0
-          notBefore: 0
-          speaker: {fileID: 0}
-          speakerName: 
-          text: 
-          duration: 4.5
-        guide: 1
-        guideSpeaker: 
-        guideMessage: 
-        hierarchy: 0
-        feature: 0
-        enemy: {fileID: 0}
-        character: {fileID: 0}
-        replacement: {fileID: 0}
-        value: 0.01
       - type: 0
         toast:
           time: 0
@@ -366,8 +390,8 @@ MonoBehaviour:
           notBefore: 0
           speaker: {fileID: 0}
           speakerName: Fajar
-          text: ...We lost.
-          duration: 2.5
+          text: How did we suppose to defeat them!?
+          duration: 3.25
         guide: 1
         guideSpeaker: 
         guideMessage: 
@@ -377,7 +401,7 @@ MonoBehaviour:
         character: {fileID: 0}
         replacement: {fileID: 0}
         value: 0
-    - note: 2d Bokusu arrives, everyone gets up, shield guide
+    - note: 2d Bokusu arrives, shield guide
       trigger: 1
       enemy: {fileID: 0}
       value: 2
@@ -401,24 +425,6 @@ MonoBehaviour:
         character: {fileID: 11400000, guid: 2427568e74d898eb2a009073ab81c9c4, type: 2}
         replacement: {fileID: 0}
         value: 0
-      - type: 7
-        toast:
-          time: 0
-          trigger: 0
-          notBefore: 0
-          speaker: {fileID: 0}
-          speakerName: 
-          text: 
-          duration: 4.5
-        guide: 1
-        guideSpeaker: 
-        guideMessage: 
-        hierarchy: 0
-        feature: 0
-        enemy: {fileID: 0}
-        character: {fileID: 0}
-        replacement: {fileID: 0}
-        value: 1
       - type: 6
         toast:
           time: 0
@@ -510,11 +516,12 @@ MonoBehaviour:
         character: {fileID: 0}
         replacement: {fileID: 0}
         value: 0
-    - note: 2f Tren falls again, Cashino brings him back
-      trigger: 2
+    - note: '2f Tren is losing again: Cashino shows up (he gets easier, so the fall
+        comes soon)'
+      trigger: 3
       enemy: {fileID: 11400000, guid: 104adaac47317c41da5601da3eba971e, type: 2}
-      value: 0
-      fallbackSeconds: 40
+      value: 0.35
+      fallbackSeconds: 25
       actions:
       - type: 0
         toast:
@@ -534,25 +541,7 @@ MonoBehaviour:
         character: {fileID: 0}
         replacement: {fileID: 0}
         value: 0
-      - type: 0
-        toast:
-          time: 0
-          trigger: 0
-          notBefore: 0
-          speaker: {fileID: 11400000, guid: 8dd8fff2790dd37228cfea376b6e24d5, type: 2}
-          speakerName: 
-          text: ALL OR NOTHING, TREN!!! GET UP!!!
-          duration: 3.15
-        guide: 1
-        guideSpeaker: 
-        guideMessage: 
-        hierarchy: 0
-        feature: 0
-        enemy: {fileID: 0}
-        character: {fileID: 0}
-        replacement: {fileID: 0}
-        value: 0
-      - type: 4
+      - type: 5
         toast:
           time: 0
           trigger: 0
@@ -569,7 +558,49 @@ MonoBehaviour:
         enemy: {fileID: 11400000, guid: 104adaac47317c41da5601da3eba971e, type: 2}
         character: {fileID: 0}
         replacement: {fileID: 0}
-        value: 1
+        value: 0.5
+    - note: '2f'' Tren really falls: "GET UP!", a new (tougher) Tren'
+      trigger: 2
+      enemy: {fileID: 11400000, guid: 104adaac47317c41da5601da3eba971e, type: 2}
+      value: 0
+      fallbackSeconds: 0
+      actions:
+      - type: 12
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 11400000, guid: 8dd8fff2790dd37228cfea376b6e24d5, type: 2}
+          speakerName: 
+          text: ALL OR NOTHING, TREN!!! GET UP!!!
+          duration: 3.15
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 11400000, guid: 104adaac47317c41da5601da3eba971e, type: 2}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+      - type: 5
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 11400000, guid: 104adaac47317c41da5601da3eba971e, type: 2}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 2
     - note: 2g Warlock takes Ei-Pi's place, 2h Noz explains the hierarchy
       trigger: 1
       enemy: {fileID: 0}
@@ -841,12 +872,84 @@ MonoBehaviour:
         character: {fileID: 0}
         replacement: {fileID: 0}
         value: 0
-    - note: 2k The loop breaks
-      trigger: 1
+    - note: '2k Annihilator on the field: floors off, both crumble'
+      trigger: 7
       enemy: {fileID: 0}
-      value: 2
+      value: 0
       fallbackSeconds: 0
       actions:
+      - type: 3
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 11400000, guid: 104adaac47317c41da5601da3eba971e, type: 2}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+      - type: 3
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 11400000, guid: 468bb10421e21b082a87dbf733f42bc4, type: 2}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0
+      - type: 5
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 11400000, guid: 104adaac47317c41da5601da3eba971e, type: 2}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0.02
+      - type: 5
+        toast:
+          time: 0
+          trigger: 0
+          notBefore: 0
+          speaker: {fileID: 0}
+          speakerName: 
+          text: 
+          duration: 4.5
+        guide: 1
+        guideSpeaker: 
+        guideMessage: 
+        hierarchy: 0
+        feature: 0
+        enemy: {fileID: 11400000, guid: 468bb10421e21b082a87dbf733f42bc4, type: 2}
+        character: {fileID: 0}
+        replacement: {fileID: 0}
+        value: 0.05
       - type: 0
         toast:
           time: 0
@@ -865,7 +968,13 @@ MonoBehaviour:
         character: {fileID: 0}
         replacement: {fileID: 0}
         value: 0
-      - type: 3
+    - note: '2l still inside the manifestation: whoever is left goes down'
+      trigger: 1
+      enemy: {fileID: 0}
+      value: 1
+      fallbackSeconds: 0
+      actions:
+      - type: 13
         toast:
           time: 0
           trigger: 0
@@ -883,7 +992,7 @@ MonoBehaviour:
         character: {fileID: 0}
         replacement: {fileID: 0}
         value: 0
-      - type: 3
+      - type: 13
         toast:
           time: 0
           trigger: 0
@@ -901,42 +1010,6 @@ MonoBehaviour:
         character: {fileID: 0}
         replacement: {fileID: 0}
         value: 0
-      - type: 5
-        toast:
-          time: 0
-          trigger: 0
-          notBefore: 0
-          speaker: {fileID: 0}
-          speakerName: 
-          text: 
-          duration: 4.5
-        guide: 1
-        guideSpeaker: 
-        guideMessage: 
-        hierarchy: 0
-        feature: 0
-        enemy: {fileID: 11400000, guid: 104adaac47317c41da5601da3eba971e, type: 2}
-        character: {fileID: 0}
-        replacement: {fileID: 0}
-        value: 0.1
-      - type: 5
-        toast:
-          time: 0
-          trigger: 0
-          notBefore: 0
-          speaker: {fileID: 0}
-          speakerName: 
-          text: 
-          duration: 4.5
-        guide: 1
-        guideSpeaker: 
-        guideMessage: 
-        hierarchy: 0
-        feature: 0
-        enemy: {fileID: 11400000, guid: 468bb10421e21b082a87dbf733f42bc4, type: 2}
-        character: {fileID: 0}
-        replacement: {fileID: 0}
-        value: 0.3
   - type: 0
     lines:
     - style: 1

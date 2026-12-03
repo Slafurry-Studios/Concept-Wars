@@ -19,6 +19,16 @@ public class EnemyCollection : MonoBehaviour
         }
     }
 
+    /// <summary>Counts an enemy spawned into this wave after it started (story respawns).</summary>
+    public void Add(Health health)
+    {
+        if (health == null || enemyHealths == null || System.Array.IndexOf(enemyHealths, health) >= 0)
+            return;
+
+        System.Array.Resize(ref enemyHealths, enemyHealths.Length + 1);
+        enemyHealths[enemyHealths.Length - 1] = health;
+    }
+
     private void Update()
     {
         if (IsCleared || enemyHealths == null ||
