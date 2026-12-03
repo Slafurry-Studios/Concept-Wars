@@ -26,6 +26,11 @@ public class StorySystem : GameSystem<StorySystem>
     [Tooltip("Opening chapters in order. New players play these automatically until all are completed.")]
     [SerializeField] private StoryData[] onboardingChapters = new StoryData[0];
 
+    [Tooltip("Lock features (EX, Switch, Annihilator, menus) until the tutorial unlocks them. Keep off until the new tutorial chapters are in.")]
+    [SerializeField] private bool featureLocks = false;
+
+    public bool FeatureLocksEnabled => featureLocks;
+
     [Header("UI")]
     [SerializeField] private StoryToastUI toastUI;
 
@@ -42,10 +47,21 @@ public class StorySystem : GameSystem<StorySystem>
     /// <summary>The speaker for a line: its CharacterData, or a named speaker matched by name.</summary>
     public CharacterData ResolveSpeaker(CharacterData speaker, string speakerName)
     {
-        if (speaker != null || string.IsNullOrWhiteSpace(speakerName) || namedSpeakers == null)
+        if (speaker != null || string.IsNullOrWhiteSpace(speakerName))
             return speaker;
 
-        foreach (CharacterData named in namedSpeakers)
+        // Story-only speakers first, then every playable character (tutorial guides name them).
+        return FindByName(namedSpeakers, speakerName) ??
+               FindByName(PlayerSystem.Instance != null && PlayerSystem.Instance.CharacterDatabase != null
+                   ? PlayerSystem.Instance.CharacterDatabase.Characters : null, speakerName);
+    }
+
+    private static CharacterData FindByName(CharacterData[] list, string speakerName)
+    {
+        if (list == null)
+            return null;
+
+        foreach (CharacterData named in list)
         {
             if (named != null &&
                 string.Equals(named.CharacterName, speakerName.Trim(), System.StringComparison.OrdinalIgnoreCase))
@@ -106,6 +122,9 @@ public class StorySystem : GameSystem<StorySystem>
 
     public override void PostInitialize()
     {
+        if (GetComponent<MenuTutorial>() == null)
+            gameObject.AddComponent<MenuTutorial>();
+
         if (SceneLoader.Instance != null)
             SceneLoader.Instance.OnSceneLoadCompleted += HandleSceneLoaded;
 
@@ -140,9 +159,34 @@ public class StorySystem : GameSystem<StorySystem>
     {
         PlayerSystem player = PlayerSystem.Instance;
 
-        return story != null && player != null && player.IsPlayerDataLoaded &&
-               player.IsLevelCompleted(story.StoryId);
+        if (story == null || player == null || !player.IsPlayerDataLoaded)
+            return false;
+
+        if (player.IsLevelCompleted(story.StoryId))
+            return true;
+
+        // Players who finished the old onboarding (Prologue to Chapter 9, now
+        // replaced) count the new tutorial chapters as done: no replaying the
+        // tutorial and no second set of starter rewards.
+        return IsOnboardingChapter(story) && FinishedLegacyOnboarding(player);
     }
+
+    private bool IsOnboardingChapter(StoryData story)
+    {
+        if (onboardingChapters == null)
+            return false;
+
+        foreach (StoryData chapter in onboardingChapters)
+        {
+            if (chapter == story)
+                return true;
+        }
+
+        return false;
+    }
+
+    private static bool FinishedLegacyOnboarding(PlayerSystem player) =>
+        player.IsLevelCompleted("story_main_09") || player.IsLevelCompleted(StageSelectTutorial.TutorialId);
 
     /// <summary>First onboarding chapter the player hasn't completed, or null when onboarding is done.</summary>
     public StoryData NextOnboardingChapter
@@ -524,6 +568,9 @@ public class StorySystem : GameSystem<StorySystem>
 
         if (!player.IsLevelCompleted(StageSelectTutorial.TutorialId))
             player.CompleteLevel(StageSelectTutorial.TutorialId);
+
+        FeatureLocks.UnlockAll();
+        MenuTutorial.MarkAllDone();
 
         // Drop everything the onboarding run was waiting for.
         ClearCurrentStory();

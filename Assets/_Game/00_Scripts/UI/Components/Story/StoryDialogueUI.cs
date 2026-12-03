@@ -65,6 +65,8 @@ public class StoryDialogueUI : MonoBehaviour
     [Header("Timing (unscaled)")]
     [SerializeField, Min(5f)] private float charactersPerSecond = 55f;
     [SerializeField, Min(0.01f)] private float fadeDuration = 0.25f;
+    [SerializeField, Min(0.1f), Tooltip("Length of a silent beat: a Narration line with no text.")]
+    private float silentBeatSeconds = 1f;
 
     private StoryLine[] lines;
     private Action onFinished;
@@ -303,6 +305,16 @@ public class StoryDialogueUI : MonoBehaviour
 
         HideAllPanels();
 
+        // Narration with no text is a silent beat: its effect and background
+        // play, then the story moves on by itself after a short pause.
+        if (line.style == StoryLineStyle.Narration && string.IsNullOrWhiteSpace(line.text))
+        {
+            DimPortraits();
+            PlayEffect(line.effect);
+            yield return Beat(silentBeatSeconds);
+            yield break;
+        }
+
         string text = Format(line.text);
 
         switch (line.style)
@@ -358,6 +370,21 @@ public class StoryDialogueUI : MonoBehaviour
 
         target.maxVisibleCharacters = 0;
         target.text = text;
+    }
+
+    /// <summary>A pause with nothing to read. Tap or Skip ends it early.</summary>
+    private IEnumerator Beat(float seconds)
+    {
+        advanceRequested = false;
+        float time = 0f;
+
+        while (time < seconds && !advanceRequested)
+        {
+            time += Time.unscaledDeltaTime;
+            yield return null;
+        }
+
+        advanceRequested = false;
     }
 
     private IEnumerator Type(TMP_Text target)

@@ -335,7 +335,7 @@ public partial class CharacterSwitcher : MonoBehaviour
 
     public void SwitchTo(int targetIndex)
     {
-        if (!CanSwitch)
+        if (!CanSwitch || FeatureLocks.BlockIfLocked(GameFeature.Switch))
             return;
 
         if (targetIndex < 0 || targetIndex >= characters.Length)

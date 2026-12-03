@@ -206,6 +206,9 @@ public class ExSkillController : MonoBehaviour
 
     public void UseExSkill()
     {
+        if (FeatureLocks.BlockIfLocked(GameFeature.ExSkill))
+            return;
+
         Character activeCharacter = GetActiveCharacter();
 
         if (activeCharacter == null)
@@ -397,6 +400,26 @@ public class ExSkillController : MonoBehaviour
             3f, 0.6f, 0.4f);
     }
 
+
+    /// <summary>Story battles: a character that joined mid-battle gets its own cooldown entry.</summary>
+    public void EnsureCharacter(Character character)
+    {
+        if (character == null || cooldowns.ContainsKey(character))
+            return;
+
+        float duration = GetCooldown(character);
+        cooldowns[character] = new CharacterCooldown { Duration = duration, Remaining = 0f };
+        cooldownDebug.Add(new CharacterCooldownDebug(character, duration));
+    }
+
+    /// <summary>Story battles: makes a character's EX ready right now (before a tutorial guide).</summary>
+    public void ResetCooldown(Character character)
+    {
+        EnsureCharacter(character);
+
+        if (character != null && cooldowns.TryGetValue(character, out CharacterCooldown state))
+            state.Remaining = 0f;
+    }
 
     private float GetCooldown(Character character)
     {

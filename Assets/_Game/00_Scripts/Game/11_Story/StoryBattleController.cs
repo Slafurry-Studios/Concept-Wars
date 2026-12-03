@@ -67,6 +67,16 @@ public class StoryBattleController : MonoBehaviour
         if (segment == null)
             return;
 
+        // Tutorial: battle buttons the player hasn't been taught yet show as locked.
+        if (FeatureLocks.Enabled)
+        {
+            FeatureLockButton.Apply("ExSkillBtn", GameFeature.ExSkill);
+            FeatureLockButton.Apply("ManifestationBtn", GameFeature.Annihilator);
+        }
+
+        if (segment.events != null && segment.events.Length > 0)
+            BattleEventRunner.Run(gameObject, segment.events);
+
         switcher = FindFirstObjectByType<CharacterSwitcher>();
 
         SwitchRewards.PerfectSwitchPerformed += OnPerfectSwitch;
