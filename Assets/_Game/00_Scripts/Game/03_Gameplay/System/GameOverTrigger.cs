@@ -19,6 +19,9 @@ public class GameOverTrigger : MonoBehaviour
     [SerializeField]
     private bool showPanelOnGameOver = true;
 
+    [SerializeField, Tooltip("Show the damage-per-character summary over the Game Over panel.")]
+    private bool showBattleSummary = true;
+
     [Header("Events")]
     [SerializeField]
     private UnityEvent onGameOver;
@@ -110,6 +113,11 @@ public class GameOverTrigger : MonoBehaviour
 
         IsGameOver = true;
 
+        // Saved to the battle history (scripted story losses included).
+        BattleRecord battleRecord = BattleStatsTracker.Current != null
+            ? BattleStatsTracker.Current.Finish(false)
+            : null;
+
         // Scripted story losses continue the story instead of showing Game Over.
         if (StoryBattleController.Active != null &&
             StoryBattleController.Active.HandleDefeat())
@@ -128,6 +136,10 @@ public class GameOverTrigger : MonoBehaviour
 
         if (pauseGameOnGameOver)
             Time.timeScale = 0f;
+
+        // Damage per character on top of the Game Over panel; closing it reveals the panel.
+        if (showBattleSummary && battleRecord != null)
+            BattleHistoryUI.Show(battleRecord, "CLOSE");
     }
 
     private void OnDestroy()

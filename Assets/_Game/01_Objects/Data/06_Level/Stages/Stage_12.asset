@@ -31,12 +31,16 @@ MonoBehaviour:
   battleToasts: []
   bossIntroToasts:
   - time: 0.5
+    trigger: 0
+    notBefore: 0
     speaker: {fileID: 11400000, guid: e6d914e1b91a42b51a008c5b6d584b65, type: 2}
     speakerName: 
     text: I have processed every possible outcome. You lose in all of them.
     duration: 5
   energyCost: 12
+  expReward: 0
   timeLimitSeconds: 300
   levelMusic: {fileID: 11400000, guid: 051e3162ea7202407846564382ca569d, type: 2}
+  bossMusic: {fileID: 11400000, guid: 0689fd60e697df79fa6f6e6641c03330, type: 2}
   enemyStatMultiplier: 2.5
   enemyTint: {r: 0.196, g: 0.9237486, b: 0.98, a: 1}

@@ -79,3 +79,63 @@ MonoBehaviour:
     volume: 1
     fadeIn: 0
     fadeOut: 0
+  - music: {fileID: 11400000, guid: 2c5515d63c9ae962e9a539f9ee05ba2c, type: 2}
+    clip: {fileID: 8300000, guid: 9d8b48abf2f4a83d8accc81417e0f413, type: 3}
+    introClip: {fileID: 0}
+    volume: 1
+    fadeIn: 0
+    fadeOut: 0
+  - music: {fileID: 11400000, guid: f124a9c8f9932e841bebb144f959539c, type: 2}
+    clip: {fileID: 8300000, guid: 1fa329eab3be0ef23af8a2801943f514, type: 3}
+    introClip: {fileID: 0}
+    volume: 1
+    fadeIn: 0
+    fadeOut: 0
+  - music: {fileID: 11400000, guid: 0689fd60e697df79fa6f6e6641c03330, type: 2}
+    clip: {fileID: 8300000, guid: 9fbc52e753e44b6579289ba0d64caf2b, type: 3}
+    introClip: {fileID: 0}
+    volume: 1
+    fadeIn: 0
+    fadeOut: 0
+  - music: {fileID: 11400000, guid: 341bc6785999b289c99adc869261fab7, type: 2}
+    clip: {fileID: 8300000, guid: 8cba0d2e14491e610b50e80d06a6334b, type: 3}
+    introClip: {fileID: 0}
+    volume: 1
+    fadeIn: 0
+    fadeOut: 0
+  - music: {fileID: 11400000, guid: 4b155b56d303beeb69aa5900f67719fc, type: 2}
+    clip: {fileID: 8300000, guid: 5c91ad3d36cd389c6a3e0896c54efc64, type: 3}
+    introClip: {fileID: 0}
+    volume: 1
+    fadeIn: 0
+    fadeOut: 0
+  - music: {fileID: 11400000, guid: 2742227e0c00698878486dfa90c8f210, type: 2}
+    clip: {fileID: 8300000, guid: 179c8d54d656f62959f3a9cfe59ce45c, type: 3}
+    introClip: {fileID: 0}
+    volume: 1
+    fadeIn: 0
+    fadeOut: 0
+  - music: {fileID: 11400000, guid: 58f7c3e0c3a632c6ebc7ecf80f32a17b, type: 2}
+    clip: {fileID: 8300000, guid: 7c30e564c6243ffa096a8b280ab8f013, type: 3}
+    introClip: {fileID: 0}
+    volume: 1
+    fadeIn: 0
+    fadeOut: 0
+  - music: {fileID: 11400000, guid: 42da39be77857d87fa7bb2ba981b9d70, type: 2}
+    clip: {fileID: 8300000, guid: d76f9f78cc42c22bfb897e5f8af58f8b, type: 3}
+    introClip: {fileID: 0}
+    volume: 1
+    fadeIn: 0
+    fadeOut: 0
+  - music: {fileID: 11400000, guid: 0d7f7bd9106a264b6a25ed7e38d6aadc, type: 2}
+    clip: {fileID: 8300000, guid: 4dc1af0f34c432328be0ccae69903b09, type: 3}
+    introClip: {fileID: 0}
+    volume: 1
+    fadeIn: 0
+    fadeOut: 0
+  - music: {fileID: 11400000, guid: b2560471e3ee3dc26b9a0df8eeb86ebf, type: 2}
+    clip: {fileID: 8300000, guid: 8ebbf80bee8b7f986a8d2c3013e953b0, type: 3}
+    introClip: {fileID: 0}
+    volume: 1
+    fadeIn: 0
+    fadeOut: 0

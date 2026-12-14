@@ -37,15 +37,30 @@ Rules that keep the user's work safe:
 1. `GameplayInitializer` spawns the team (index 0 starts active).
 2. `LevelAreaController` and `AreaLoopController` scroll two 10-unit area tiles built from `LevelPartData.AreaPrefab`.
 3. `EnemyWaveManager` instantiates each `WaveData.EnemyCollectionPrefab` in turn and waits until every `Health` in it is dead or destroyed.
-4. `GameplayManager.HandleLevelWon` saves the level as completed (`PlayerSystem.CompleteLevel` → unlocks the next level via `LevelData.previousLevel`), grants `RewardEntries` with amounts, and returns to stage select.
+4. `GameplayManager.HandleLevelWon` saves the level as completed (`PlayerSystem.CompleteLevel` → unlocks the next level via `LevelData.previousLevel`) and grants `RewardEntries` with amounts right away. `VictorySequence` then shows the battle summary (paused until CONTINUE), only then opens the reward popup, and returns to stage select.
 
-`GameOverTrigger` handles a party wipe.
+`GameOverTrigger` handles a party wipe (and shows the battle summary over the Game Over panel).
+
+**Battle history (`03_Gameplay/Stats`).**
+
+- `GameplayManager.Awake` adds `BattleStatsTracker` (and `PowerUpDropper`) at runtime; no scene setup.
+- The tracker counts per character from `CombatEventBus.OnTeamDealtDamage`/`OnEnemyKilled` (every damage path goes through `CombatEventBus.ReportDamage`) and `Health.OnAnyDamaged`/`OnAnyHealed` for party members. New damage sources must call `ReportDamage` (or `CounterMechanics.Damage`) or they won't show up.
+- `Finish(victory)` runs once per battle (`HandleLevelWon`, `GameOverTrigger.TriggerGameOver`), saves a `BattleRecord` to `battle_history.json` via `BattleHistory` (newest first, max 20) and raises `OnBattleFinished`. Story battles are recorded but get no summary popup.
+- `BattleHistoryUI` (runtime-built, `RuntimeUIKit`): `Show(record)` puts `record` first, then the saved history; `Show(null)` = history only. Tab in battle opens it live and pauses with key `"BattleStats"`. Stage Select opens it from `07_BattleHistoryBtn` (`BattleHistoryButton`), anchored to the top-right corner of `02_StageSelectPanel`.
+
+**Power-ups (`03_Gameplay/PowerUp`).**
+
+- `PowerUpDropper` (needs `PowerUpBuffs`) listens to `EnemyLifecycle.OnAnyEnemyDied`: minions drop at `dropChance` (cooldown, field cap), bosses always drop a set; heal weight doubles when the field character is hurt. Off in story battles (`dropInStoryBattles`).
+- `PowerUpPickup` is procedural (no prefab), collected by distance to `CharacterSwitcher.ActiveCharacter`, so no physics layers are involved.
+- `PowerUpBuffs` applies ATK/DEF to the whole party through `Character.SetAttackModifier`/`SetDefenseModifier` with its own source keys (re-pickup refreshes, no stacking); Heal favours the field character. Everything clears on `OnBattleFinished`.
+- Tunables are Inspector defaults on components added at runtime, so change them in code (or add the components to the `GameplayManager` object in `05_GameplayScene`; `Awake` reuses existing ones).
 
 **Enemies are data-driven.** `EnemyDataBinder` (execution order -100) pushes an `EnemyData` asset onto `Health`, `EnemyMovement`, `EnemyShooter` (pattern slots plus an optional phase 2 below an HP threshold) and `EnemyLifecycle`.
 
 - Stats are scaled by `LevelData.EnemyStatMultiplier`.
 - Minion sprites are white. The binder multiplies them by `LevelData.EnemyTint` (the boss's colour) before `SquashBlink` caches its base colours.
-- Bosses carry `EnemyBoss`, which skips the tint, feeds `BossHealthBarUI`, and raises `OnBossAppeared` for `LevelData.BossIntroToasts`.
+- Bosses carry `EnemyBoss`, which skips the tint, feeds `BossHealthBarUI`, and raises `OnBossAppeared` for `LevelData.BossIntroToasts` and `LevelData.BossMusic`.
+- Boss music: `GameplayManager` crossfades (`bossMusicFade`, 1.2 s) to `LevelData.BossMusic` when the first boss appears and keeps it until the battle ends; an empty slot keeps the level music. `Start` replays `LevelMusic`, because a restart reloads the scene without `PrepareLevel`. `LevelData.HasBoss` scans the wave prefabs for `EnemyBoss`; the custom inspector (`07_Level/Editor/LevelDataEditor`) uses it to hint at the slot. Boss tracks (album *Beyond Human*, 10 tracks) live in `03_Audio/Music/Boss` (re-encoded to about 120 kbps Vorbis, import Load Type Streaming) with references in `Data/01_Audio/Music/Boss`. One track per main boss stage, getting harder towards Stage 30: 03 First Awakening, 06 Digital Evolution, 09 Memory Of Me, 12 Break The Limit, 15 Fragile Carbon, 18 I Am Not A Copy, 21 Neural Ascension, 24 Beyond The Flesh, 27 Synthetic Soul, 30 Beyond Human. Story levels with a boss keep their own music.
 - The wave container in `05_GameplayScene` is scaled ×2.9. Local positions in wave prefabs are `(world - (-0.8, -0.89)) / 2.9`, and enemy visuals appear 2.9× their prefab size.
 
 **Story and onboarding (`Game/11_Story`).**
@@ -74,6 +89,7 @@ Rules that keep the user's work safe:
 | Main stages 1–12 (boss every 3rd) | `Data/06_Level/Stages` |
 | Story battles | `Data/06_Level/Story` |
 | Boss data | `Data/11_Enemy/Bosses` |
+| Boss music | `03_Audio/Music/Boss` (clips), `Data/01_Audio/Music/Boss` (`MusicReference`) |
 | Boss prefabs | `Prefabs/Enemy/Base/Bosses` (a minion shell wearing the character's gameplay sprite) |
 | Tuned minion variants | `Data/11_Enemy/Story` (`S_*`) |
 

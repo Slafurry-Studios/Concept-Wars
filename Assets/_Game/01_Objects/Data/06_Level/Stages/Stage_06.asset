@@ -31,12 +31,16 @@ MonoBehaviour:
   battleToasts: []
   bossIntroToasts:
   - time: 0.5
+    trigger: 0
+    notBefore: 0
     speaker: {fileID: 11400000, guid: 8ea60203385c3436b89ba2e8fe49ef60, type: 2}
     speakerName: 
     text: Finally, someone worth hitting. Try not to break too fast.
     duration: 5
   energyCost: 8
+  expReward: 0
   timeLimitSeconds: 300
   levelMusic: {fileID: 11400000, guid: 2996197edcc378b02b174629f47c86e3, type: 2}
+  bossMusic: {fileID: 11400000, guid: 341bc6785999b289c99adc869261fab7, type: 2}
   enemyStatMultiplier: 1.35
   enemyTint: {r: 0.95, g: 0.171, b: 0.171, a: 1}

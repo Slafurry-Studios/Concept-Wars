@@ -34,5 +34,6 @@ MonoBehaviour:
   expReward: 0
   timeLimitSeconds: 300
   levelMusic: {fileID: 11400000, guid: 4f9da37c97c80ad6d827842196fa3b76, type: 2}
+  bossMusic: {fileID: 11400000, guid: 2742227e0c00698878486dfa90c8f210, type: 2}
   enemyStatMultiplier: 3.25
   enemyTint: {r: 0.5113274, g: 0.17999998, b: 0.9, a: 1}

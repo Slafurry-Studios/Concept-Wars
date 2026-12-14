@@ -31,12 +31,16 @@ MonoBehaviour:
   battleToasts: []
   bossIntroToasts:
   - time: 0.5
+    trigger: 0
+    notBefore: 0
     speaker: {fileID: 11400000, guid: 1fcc612448021e71491ea8237a9351f8, type: 2}
     speakerName: 
     text: Unregistered King detected. Commencing emergency regulation.
     duration: 5
   energyCost: 6
+  expReward: 0
   timeLimitSeconds: 300
   levelMusic: {fileID: 11400000, guid: 4f9da37c97c80ad6d827842196fa3b76, type: 2}
+  bossMusic: {fileID: 11400000, guid: 4b155b56d303beeb69aa5900f67719fc, type: 2}
   enemyStatMultiplier: 1
   enemyTint: {r: 0.32961026, g: 0.9, b: 0.17999998, a: 1}
