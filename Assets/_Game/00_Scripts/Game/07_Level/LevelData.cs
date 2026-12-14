@@ -38,6 +38,9 @@ public class LevelData : ScriptableObject
     [Header("Music")]
     [SerializeField] private MusicReference levelMusic;
 
+    [Tooltip("Boss stages only: crossfades in when the first boss appears and plays until the battle ends. Empty = keep the level music.")]
+    [SerializeField] private MusicReference bossMusic;
+
     [Header("Enemy Scaling")]
     [SerializeField, Min(0.01f),
      Tooltip("Scales enemy combat stats in this level: Max Health, Defense and Projectile Damage. 1 = unchanged, 2 = double. Movement/pattern timing untouched.")]
@@ -61,6 +64,25 @@ public class LevelData : ScriptableObject
         ? expReward
         : Mathf.Max(10, Mathf.RoundToInt(30f + energyCost * 6f + 40f * enemyStatMultiplier));
     public MusicReference LevelMusic => levelMusic;
+    public MusicReference BossMusic => bossMusic;
+
+    /// <summary>True when any wave of this level contains an <see cref="EnemyBoss"/>.</summary>
+    public bool HasBoss
+    {
+        get
+        {
+            if (levelParts == null) return false;
+            foreach (LevelPartData part in levelParts)
+            {
+                if (part == null || part.EnemyWaves == null) continue;
+                foreach (WaveData wave in part.EnemyWaves)
+                    if (wave != null && wave.EnemyCollectionPrefab != null &&
+                        wave.EnemyCollectionPrefab.GetComponentInChildren<EnemyBoss>(true) != null)
+                        return true;
+            }
+            return false;
+        }
+    }
 
     public int TimeLimitSeconds => timeLimitSeconds;
     public float EnemyStatMultiplier => enemyStatMultiplier;

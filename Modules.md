@@ -11,7 +11,7 @@ A **module** is a group of scripts that does one job and is loosely coupled to t
 
 - **Foundation**: [Boot / Lifecycle](#boot--lifecycle), [Scene](#scene), [Save](#save), [Audio](#audio), [Pause](#pause), [Pooling](#pooling), [UI kit](#ui-kit)
 - **Meta game**: [Player Profile](#player-profile), [Currency](#currency), [Energy](#energy), [Inventory / Items](#inventory--items), [Reward](#reward), [Gacha](#gacha), [Shop](#shop), [Top-up (Bundle)](#top-up-bundle), [Account / Cloud Save](#account--cloud-save), [Objectives](#objectives), [Characters (data)](#characters-data), [Stage Select / Level](#stage-select--level), [Story](#story), [Character flavour](#character-flavour)
-- **Combat**: [Battle flow](#battle-flow), [Play area / Camera](#play-area--camera), [Characters (in battle)](#characters-in-battle), [Party Switching](#party-switching), [EX Skills](#ex-skills), [Annihilator](#annihilator), [Enemies](#enemies), [Projectiles](#projectiles), [Health / Damage](#health--damage), [Hierarchy counters](#hierarchy-counters), [Status effects](#status-effects), [Combat events](#combat-events), [Combat feel / VFX](#combat-feel--vfx), [Combat HUD](#combat-hud)
+- **Combat**: [Battle flow](#battle-flow), [Battle history](#battle-history), [Power-ups](#power-ups), [Play area / Camera](#play-area--camera), [Characters (in battle)](#characters-in-battle), [Party Switching](#party-switching), [EX Skills](#ex-skills), [Annihilator](#annihilator), [Enemies](#enemies), [Projectiles](#projectiles), [Health / Damage](#health--damage), [Hierarchy counters](#hierarchy-counters), [Status effects](#status-effects), [Combat events](#combat-events), [Combat feel / VFX](#combat-feel--vfx), [Combat HUD](#combat-hud)
 
 ---
 
@@ -95,9 +95,9 @@ Local JSON save files (WebGL: browser storage).
 
 | Member | Used by |
 |---|---|
-| `static T Save.From(string fileName, T fallback = null)` | AccountSystem, CurrencySystem, EnergySystem, GachaSystem, ObjectiveSystem +2 more |
+| `static T Save.From(string fileName, T fallback = null)` | AccountSystem, BattleHistory, CurrencySystem, EnergySystem, GachaSystem +3 more |
 | `static bool Save.Exists(string fileName)` | EnergySystem |
-| `static void Save.To(T data, string fileName)` | CurrencySystem, EnergySystem, GachaSystem, ObjectiveSystem, PlayerSystem +1 more |
+| `static void Save.To(T data, string fileName)` | BattleHistory, CurrencySystem, EnergySystem, GachaSystem, ObjectiveSystem +2 more |
 | `event Action<string> SaveSystem.OnSaved` | AccountSystem |
 | `List<string> SaveSystem.SaveFileNames()` | AccountSystem |
 | `static void SaveSystem.Flush()` | AccountSystem |
@@ -209,9 +209,10 @@ Pause with a key set (several holders can pause at once).
 
 | Member | Used by |
 |---|---|
+| `static bool Pause.IsPaused` | BattleStatsTracker |
 | `static void Pause.ForceResume()` | StorySystem |
-| `static void Pause.Off(string key = "Global")` | AnnihilatorManifestation, GameplayPauseMenu, TradyExchangeChoiceUI |
-| `static void Pause.On(string key = "Global")` | AnnihilatorManifestation, GameplayPauseMenu, TradyExchangeChoiceUI |
+| `static void Pause.Off(string key = "Global")` | AnnihilatorManifestation, BattleHistoryUI, GameplayManager, GameplayPauseMenu, TradyExchangeChoiceUI |
+| `static void Pause.On(string key = "Global")` | AnnihilatorManifestation, BattleHistoryUI, GameplayPauseMenu, TradyExchangeChoiceUI |
 | `bool PauseSystem.IsPaused` | CombatFeelRunner, ExSkillController |
 
 ## Pooling
@@ -271,14 +272,14 @@ _Scene/prefab component: no members called by other classes._
 | `static Color Cyan` | AccountPopupUI, BundleComponentUI, StageSweepPopupUI, StoryEndPopupUI |
 | `static Color Dim` | AccountPopupUI, StageSweepPopupUI, StoryEndPopupUI |
 | `static Color SubtleText` | AccountPopupUI, StageSweepPopupUI, StoryEndPopupUI |
-| `static Button NewButton(string name, Transform parent, TMP_FontAsset font, Sprite frame, string label, float size, Vector2 position, Vector2 box, float pixelsPerUnit = 1.5)` | AccountPopupUI, AccountSettingsRow, AnnihilatorHierarchyChoiceUI, BundleComponentUI, StageSweepPopupUI +1 more |
-| `static GameObject NewOverlayCanvas(string name, int sortingOrder)` | AccountPopupUI, StageSweepPopupUI, StoryEndPopupUI |
-| `static Image NewImage(string name, Transform parent, Color color, Sprite sprite, float pixelsPerUnit = 1)` | AccountPopupUI, AnnihilatorHierarchyChoiceUI, StageSweepPopupUI, StoryEndPopupUI |
-| `static Sprite FindFrameSprite()` | AccountPopupUI, AccountSettingsRow, AnnihilatorHierarchyChoiceUI, BundleComponentUI, StageSweepPopupUI +1 more |
-| `static TMP_FontAsset FindFont()` | AccountPopupUI, AccountSettingsRow, BundleComponentUI, StageSweepPopupUI, StoryEndPopupUI |
-| `static TMP_Text NewText(string name, Transform parent, TMP_FontAsset font, string text, float size, Color color, Vector2 position, Vector2 box)` | AccountPopupUI, AccountSettingsRow, AnnihilatorHierarchyChoiceUI, StageSweepPopupUI, StoryEndPopupUI |
+| `static Button NewButton(string name, Transform parent, TMP_FontAsset font, Sprite frame, string label, float size, Vector2 position, Vector2 box, float pixelsPerUnit = 1.5)` | AccountPopupUI, AccountSettingsRow, AnnihilatorHierarchyChoiceUI, BattleHistoryUI, BundleComponentUI +2 more |
+| `static GameObject NewOverlayCanvas(string name, int sortingOrder)` | AccountPopupUI, BattleHistoryUI, PowerUpBuffs, StageSweepPopupUI, StoryEndPopupUI |
+| `static Image NewImage(string name, Transform parent, Color color, Sprite sprite, float pixelsPerUnit = 1)` | AccountPopupUI, AnnihilatorHierarchyChoiceUI, BattleHistoryUI, PowerUpBuffs, StageSweepPopupUI +1 more |
+| `static Sprite FindFrameSprite()` | AccountPopupUI, AccountSettingsRow, AnnihilatorHierarchyChoiceUI, BattleHistoryUI, BundleComponentUI +2 more |
+| `static TMP_FontAsset FindFont()` | AccountPopupUI, AccountSettingsRow, BattleHistoryUI, BundleComponentUI, PowerUpBuffs +2 more |
+| `static TMP_Text NewText(string name, Transform parent, TMP_FontAsset font, string text, float size, Color color, Vector2 position, Vector2 box)` | AccountPopupUI, AccountSettingsRow, AnnihilatorHierarchyChoiceUI, BattleHistoryUI, PowerUpBuffs +2 more |
 | `static void SetLabel(Button button, string label)` | AccountSettingsRow |
-| `static void Stretch(RectTransform rt)` | AccountPopupUI, AnnihilatorHierarchyChoiceUI, StageSweepPopupUI, StoryEndPopupUI |
+| `static void Stretch(RectTransform rt)` | AccountPopupUI, AnnihilatorHierarchyChoiceUI, BattleHistoryUI, StageSweepPopupUI, StoryEndPopupUI |
 
 ### `UI/Generic/InfoPopupUI.cs`
 
@@ -934,7 +935,7 @@ Character definitions and upgrade levels.
 | Member | Used by |
 |---|---|
 | `CharacterData[] Characters` | ObjectiveSystem, ProfileSummaryUI, ShopSystem, ShowcasePickerUI |
-| `CharacterData FindById(string characterId)` | PlayerSystem |
+| `CharacterData FindById(string characterId)` | BattleHistoryUI, PlayerSystem |
 
 ### `Game/02_Characters/Data/CharacterProgression.cs`
 
@@ -986,14 +987,14 @@ _Scene/prefab component: no members called by other classes._
 
 ## Stage Select / Level
 
-Stage list, team selection, sweep.
+Stage list, team selection, sweep, battle history button.
 
 ### `Game/07_Level/LevelSystem.cs`
 
 | Member | Used by |
 |---|---|
 | `IReadOnlyList<CharacterData> CurrentTeam` | GameplayInitializer |
-| `LevelData CurrentLevel` | EnemyDataBinder, GameplayInitializer, GameplayManager |
+| `LevelData CurrentLevel` | BattleStatsTracker, EnemyDataBinder, GameplayInitializer, GameplayManager |
 | `LevelPartData[] CurrentLevelParts` | EnemyWaveManager, LevelAreaController |
 | `bool HasActiveSession` | GameplayInitializer |
 | `string CurrentLevelName` | LevelAreaController |
@@ -1007,7 +1008,9 @@ Stage list, team selection, sweep.
 | `Color EnemyTint` | EnemyDataBinder |
 | `LevelData PreviousLevel` | PlayerSystem |
 | `LevelPartData[] LevelParts` | GameplayInitializer, LevelEnemyIntel, LevelSystem |
-| `MusicReference LevelMusic` | LevelSystem |
+| `MusicReference LevelMusic` | LevelSystem, GameplayManager |
+| `MusicReference BossMusic` | GameplayManager |
+| `bool HasBoss` | LevelDataEditor |
 | `RewardData[] LevelRewards` | GameplayInitializer, GameplayManager, LevelListItemUI, LevelSystem, StageSweep |
 | `StoryRewardEntry[] RewardEntries` | GameplayManager, LevelListItemUI, StageSweep, StageSweepPopupUI |
 | `StoryToastLine[] BattleToasts` | GameplayManager |
@@ -1016,8 +1019,8 @@ Stage list, team selection, sweep.
 | `int EnergyCost` | LevelListItemUI, LevelSystem, StageSweep, StageSweepPopupUI, TeamSelectionPopupUI |
 | `int ExpReward` | PlayerSystem, StageSweepPopupUI |
 | `int TimeLimitSeconds` | LevelTimerUI |
-| `string LevelId` | GameplayManager, LevelSelectionUI, LevelSystem, PlayerSystem, StageSweep +1 more |
-| `string LevelName` | GameplayInitializer, GameplayManager, LevelEnemyIntel, LevelListItemUI, LevelSelectionUI +3 more |
+| `string LevelId` | BattleStatsTracker, GameplayManager, LevelSelectionUI, LevelSystem, PlayerSystem +2 more |
+| `string LevelName` | BattleStatsTracker, GameplayInitializer, GameplayManager, LevelEnemyIntel, LevelListItemUI +4 more |
 
 ### `Game/07_Level/LevelPartData.cs`
 
@@ -1041,6 +1044,10 @@ Stage list, team selection, sweep.
 | `static bool IsSweepable(LevelData level)` | TeamSelectionPopupUI |
 | `static bool Sweep(LevelData level, int count, out string error)` | StageSweepPopupUI |
 | `static int MaxAffordable(LevelData level)` | StageSweepPopupUI |
+
+### `UI/Components/Stage/BattleHistoryButton.cs`
+
+_Scene component (`07_BattleHistoryBtn`, top right of `02_StageSelectPanel` in `04_StageSelectMenu`): opens the battle history popup._
 
 ### `UI/Components/Stage/LevelSelectionUI.cs`
 
@@ -1189,7 +1196,7 @@ _Scene/prefab component: no members called by other classes._
 
 | Member | Used by |
 |---|---|
-| `static StoryBattleController Active` | GameOverTrigger, GameplayManager |
+| `static StoryBattleController Active` | BattleStatsTracker, GameOverTrigger, GameplayManager, PowerUpDropper |
 | `bool HandleDefeat()` | GameOverTrigger |
 | `void HandleVictory()` | GameplayManager |
 
@@ -1297,6 +1304,70 @@ _Scene/prefab component: no members called by other classes._
 
 _Scene/prefab component: no members called by other classes._
 
+## Battle history
+
+Damage per character for each battle (also kills, damage taken, healing, time on field). Saved to `battle_history.json` (last 20 battles) and shown after a stage clear, over Game Over, with Tab during a battle, and from the Stage Select history button.
+
+### `Game/03_Gameplay/Stats/BattleStatsTracker.cs`
+
+| Member | Used by |
+|---|---|
+| `static BattleStatsTracker Current` | GameOverTrigger, GameplayManager |
+| `static event Action<BattleRecord> OnBattleFinished` | PowerUpDropper |
+| `BattleRecord Finish(bool victory)` | GameOverTrigger, GameplayManager |
+
+### `Game/03_Gameplay/Stats/BattleHistory.cs`
+
+| Member | Used by |
+|---|---|
+| `static IReadOnlyList<BattleRecord> BattleHistory.Records` | BattleHistoryUI |
+| `static void BattleHistory.Add(BattleRecord record)` | BattleStatsTracker |
+| `DateTime BattleRecord.FinishedAtLocal` | BattleHistoryUI |
+| `float BattleRecord.TotalDamage` | BattleHistoryUI |
+
+### `Game/03_Gameplay/Stats/BattleHistoryUI.cs`
+
+| Member | Used by |
+|---|---|
+| `static BattleHistoryUI Open` | BattleHistoryButton, BattleStatsTracker |
+| `static BattleHistoryUI Show(BattleRecord record, string closeLabel = "CLOSE", Action onClose = null, bool live = false, bool pauseGame = false)` | BattleHistoryButton, BattleStatsTracker, GameOverTrigger, GameplayManager |
+| `static int LastClosedFrame` | BattleStatsTracker |
+| `const string PauseKey` | GameplayManager |
+
+## Power-ups
+
+ATK Up, DEF Up and Heal pickups dropped by defeated enemies (off in story battles).
+
+### `Game/03_Gameplay/PowerUp/PowerUpDropper.cs`
+
+_Added at runtime by GameplayManager: no members called by other classes._
+
+### `Game/03_Gameplay/PowerUp/PowerUpPickup.cs`
+
+| Member | Used by |
+|---|---|
+| `static PowerUpPickup Spawn(PowerUpType type, Vector3 position, PowerUpBuffs buffs, CharacterSwitcher switcher, float radius, float lifetime, float fallSpeed, float magnetRadius)` | PowerUpDropper |
+| `static event Action<PowerUpType> OnCollected` | BattleStatsTracker |
+| `static int ActiveCount` | PowerUpDropper |
+| `static void ClearAll()` | PowerUpDropper |
+
+### `Game/03_Gameplay/PowerUp/PowerUpBuffs.cs`
+
+| Member | Used by |
+|---|---|
+| `void Apply(PowerUpType type, Character collector)` | PowerUpPickup |
+| `void ClearAll()` | PowerUpDropper |
+
+### `Game/03_Gameplay/PowerUp/PowerUpType.cs`
+
+| Member | Used by |
+|---|---|
+| `static Color PowerUpStyle.Attack` | PowerUpBuffs |
+| `static Color PowerUpStyle.Defense` | PowerUpBuffs |
+| `static Color PowerUpStyle.ColorOf(PowerUpType type)` | PowerUpPickup |
+| `static string PowerUpStyle.BadgeOf(PowerUpType type)` | PowerUpPickup |
+| `static string PowerUpStyle.CalloutOf(PowerUpType type)` | PowerUpPickup |
+
 ## Play area / Camera
 
 Fits the camera to the play area and scrolls the background.
@@ -1305,7 +1376,7 @@ Fits the camera to the play area and scrolls the background.
 
 | Member | Used by |
 |---|---|
-| `Rect PlayArea` | AnnihilatorManifestation |
+| `Rect PlayArea` | AnnihilatorManifestation, PowerUpPickup |
 | `static PlayAreaCameraFit Ensure()` | GameplayManager |
 
 ### `Game/03_Gameplay/Area/AreaLoopController.cs`
@@ -1334,21 +1405,22 @@ Stats, movement and auto-fire of party members.
 | `CharacterRole CharacterRole` | AnonCharacter, BokusuCharacter, CashinoCharacter, CharacterStatPanel, EiPiCharacter +8 more |
 | `CharacterType CharacterType` | AnonCharacter, BokusuCharacter, BulletSpawner, CashinoCharacter, CharacterStatPanel +12 more |
 | `Sprite CharacterIcon` | CharacterStatPanel |
-| `float AttackPower` | AllOrNothingExSkill, AnonCharacter, BokusuCharacter, CashinoCharacter, EiPiCharacter +13 more |
+| `bool HasModifiers(object source)` | PowerUpBuffs |
+| `float AttackPower` | AllOrNothingExSkill, AnonCharacter, BokusuCharacter, CashinoCharacter, EiPiCharacter +14 more |
 | `float BulletSpeed` | AnonCharacter, BokusuCharacter, CashinoCharacter, EiPiCharacter, EyayCharacter +9 more |
-| `float DefensePower` | AnonCharacter, BokusuCharacter, CashinoCharacter, EiPiCharacter, EmergencyRegulationExSkill +10 more |
+| `float DefensePower` | AnonCharacter, BokusuCharacter, CashinoCharacter, EiPiCharacter, EmergencyRegulationExSkill +11 more |
 | `float EffectiveAttackPower` | ArcaneImpossibilityExSkill, PerfectAnnotationExSkill, PlayerAutoShooter, SignalOverloadExSkill, SwitchRewards +1 more |
 | `float EffectiveDefensePower` | AbsoluteContainmentExSkill, FairExchangeExSkill, UnknownOutcomeExSkill |
 | `float ExSkillCooldown` | AnonCharacter, BokusuCharacter, CashinoCharacter, EiPiCharacter, ExSkill +9 more |
 | `float FireIntervalMultiplier` | PlayerAutoShooter |
 | `float Health` | AnonCharacter, BokusuCharacter, CashinoCharacter, EiPiCharacter, EyayCharacter +7 more |
 | `float MovementSpeed` | AnonCharacter, BokusuCharacter, CashinoCharacter, CharacterCombatController, EiPiCharacter +8 more |
-| `string CharacterId` | AnonCharacter, BokusuCharacter, CashinoCharacter, EiPiCharacter, EyayCharacter +7 more |
-| `string CharacterName` | AllOrNothingExSkill, AnonCharacter, BokusuCharacter, CashinoCharacter, CharacterStatPanel +11 more |
+| `string CharacterId` | AnonCharacter, BattleStatsTracker, BokusuCharacter, CashinoCharacter, EiPiCharacter +8 more |
+| `string CharacterName` | AllOrNothingExSkill, AnonCharacter, BattleStatsTracker, BokusuCharacter, CashinoCharacter +12 more |
 | `void Initialize(CharacterData data)` | GameplayInitializer |
-| `void RemoveModifiers(object source)` | ExSkill, SwitchRewards |
-| `void SetAttackModifier(object source, float flatAmount)` | ExSkill, SwitchRewards |
-| `void SetDefenseModifier(object source, float flatAmount)` | ExSkill |
+| `void RemoveModifiers(object source)` | ExSkill, PowerUpBuffs, SwitchRewards |
+| `void SetAttackModifier(object source, float flatAmount)` | ExSkill, PowerUpBuffs, SwitchRewards |
+| `void SetDefenseModifier(object source, float flatAmount)` | ExSkill, PowerUpBuffs |
 | `void SetFireIntervalModifier(object source, float intervalMultiplier)` | ExSkill, SwitchRewards |
 
 ### `Game/02_Characters/Unit/Attacker/EiPiCharacter.cs`
@@ -1421,8 +1493,8 @@ Switching window, defeat and revive, switch rewards.
 |---|---|
 | `static event Action ManualSwitchStarted` | StoryBattleController |
 | `static event Action<Character> FieldCharacterChanged` | ExSkill |
-| `Character ActiveCharacterComponent` | EnemyTarget, ExSkillController |
-| `GameObject ActiveCharacter` | AnnihilatorManifestation, PlayerAutoShooter, StoryBattleController |
+| `Character ActiveCharacterComponent` | BattleStatsTracker, EnemyTarget, ExSkillController |
+| `GameObject ActiveCharacter` | AnnihilatorManifestation, PlayerAutoShooter, PowerUpBuffs, PowerUpDropper, PowerUpPickup +1 more |
 | `SwitchRewards Rewards` | StoryBattleController |
 | `bool CanSwitch` | StoryBattleController |
 | `bool IsSwitching` | AnnihilatorManifestation, ExSkillController, PlayerAutoShooter, StoryBattleController |
@@ -1525,12 +1597,12 @@ The 12 character skills, targeting, carry-over between units.
 
 | Member | Used by |
 |---|---|
-| `static IReadOnlyList<Character> Party` | AllOrNothingExSkill, ExSkill, PerfectAnnotationExSkill, RecursiveOptimizationExSkill |
+| `static IReadOnlyList<Character> Party` | AllOrNothingExSkill, BattleStatsTracker, ExSkill, PerfectAnnotationExSkill, PowerUpBuffs +1 more |
 | `static Health HighestHealthEnemy(bool onScreenOnly = true)` | TotalWarfareExSkill |
 | `static Health NearestEnemy(Vector2 from, ICollection<Health> among = null)` | ArcaneImpossibilityExSkill |
 | `static List<Health> AliveEnemies(bool onScreenOnly = true)` | AnnihilatorHierarchyChoiceUI, PerfectAnnotationExSkill, SwitchRewards |
 | `static List<Health> EnemiesInRadius(Vector2 center, float radius, bool onScreenOnly = false)` | ArcaneImpossibilityExSkill, SignalOverloadExSkill, SwitchRewards, TotalWarfareExSkill |
-| `static bool IsPartyMember(Character character)` | ArcaneImpossibilityExSkill, PerfectAnnotationExSkill, RecursiveOptimizationExSkill |
+| `static bool IsPartyMember(Character character)` | ArcaneImpossibilityExSkill, BattleStatsTracker, PerfectAnnotationExSkill, RecursiveOptimizationExSkill |
 | `static void AddStatus(Health target, string effectId, float duration)` | ArcaneImpossibilityExSkill, PerfectAnnotationExSkill, SignalOverloadExSkill |
 | `static void RemoveStatus(Health target, string effectId)` | PerfectAnnotationExSkill |
 
@@ -1710,7 +1782,7 @@ Data-driven enemies, waves and bosses.
 
 | Member | Used by |
 |---|---|
-| `static event Action<EnemyLifecycle> OnAnyEnemyDied` | CombatFeelRunner |
+| `static event Action<EnemyLifecycle> OnAnyEnemyDied` | CombatFeelRunner, PowerUpDropper |
 | `Health Health` | SkillTargets |
 | `bool IsAlive` | SkillTargets |
 | `static IReadOnlyList<EnemyLifecycle> Active` | SkillTargets |
@@ -1817,17 +1889,17 @@ HP, shields and damage numbers.
 | `event Action OnDamaged` | EnemyHealthUI, SquashBlink |
 | `event Action OnDeath` | CharacterLifeController, CharacterStatPanel, EnemyHealthUI, EnemyLifecycle |
 | `event Action<float, float> OnHealthChanged` | CharacterStatPanel, EnemyHealthUI, EnemyShooter |
-| `static event Action<Health, float> OnAnyDamaged` | CombatFeelRunner, DamagePopup |
-| `static event Action<Health, float> OnAnyHealed` | DamagePopup |
+| `static event Action<Health, float> OnAnyDamaged` | BattleStatsTracker, CombatFeelRunner, DamagePopup |
+| `static event Action<Health, float> OnAnyHealed` | BattleStatsTracker, DamagePopup |
 | `Shield Shield` | AbsoluteContainmentExSkill, ExSkill, FairExchangeExSkill, UnknownOutcomeExSkill |
 | `bool DeferDeathVFX` | EnemyLifecycle |
-| `bool IsDead` | ArcaneImpossibilityExSkill, BossHealthBarUI, CharacterCombatController, CharacterLifeController, CharacterSwitcher +12 more |
+| `bool IsDead` | ArcaneImpossibilityExSkill, BossHealthBarUI, CharacterCombatController, CharacterLifeController, CharacterSwitcher +13 more |
 | `float CurrentHealth` | BossHealthBarUI, CharacterStatPanel, CombatEventBus, CounterMechanics, Projectile +1 more |
-| `float HealthPercentage` | EnemyHealthUI |
+| `float HealthPercentage` | EnemyHealthUI, PowerUpDropper |
 | `float IncomingDamageMultiplier` | UnrestrainedViolenceExSkill |
-| `float MaxHealth` | BossHealthBarUI, CharacterStatPanel, CombatFeelRunner, DamagePopup |
+| `float MaxHealth` | BossHealthBarUI, CharacterStatPanel, CombatFeelRunner, DamagePopup, PowerUpBuffs |
 | `void AssignShield(Shield newShield)` | AbsoluteContainmentExSkill, ExSkill, FairExchangeExSkill, UnknownOutcomeExSkill |
-| `void Heal(float amount)` | PerfectAnnotationExSkill |
+| `void Heal(float amount)` | PerfectAnnotationExSkill, PowerUpBuffs |
 | `void RemoveShield()` | AbsoluteContainmentExSkill, ExSkill, FairExchangeExSkill, UnknownOutcomeExSkill |
 | `void Revive(float healthFraction = 1)` | CharacterLifeController |
 | `void SetArmor(float value)` | Character |
@@ -1936,8 +2008,8 @@ Team damage and kill notifications.
 
 | Member | Used by |
 |---|---|
-| `static event Action<Character, Health> OnEnemyKilled` | ArcaneImpossibilityExSkill, PerfectAnnotationExSkill |
-| `static event Action<Character, float> OnTeamDealtDamage` | RecursiveOptimizationExSkill |
+| `static event Action<Character, Health> OnEnemyKilled` | ArcaneImpossibilityExSkill, BattleStatsTracker, PerfectAnnotationExSkill |
+| `static event Action<Character, float> OnTeamDealtDamage` | BattleStatsTracker, RecursiveOptimizationExSkill |
 | `static void InvokeEnemyDiedMarked(Character killer, Character enemy)` | Projectile |
 | `static void ReportDamage(Character attacker, Health target, float hpBefore, bool wasAliveBefore)` | CounterMechanics, Projectile |
 
@@ -1980,19 +2052,19 @@ _Scene/prefab component: no members called by other classes._
 
 | Member | Used by |
 |---|---|
-| `static Material Material` | VfxBeam, VfxGhost, VfxRing |
-| `static TMP_FontAsset Font` | EnergyRecoveryPopupUI, InfoPopupUI, VfxText |
-| `static int SortingLayerId` | PlayAreaCameraFit, VfxBeam, VfxRing, VfxText |
-| `static Color WithAlpha(Color c, float a)` | AbsoluteContainmentExSkill, AllOrNothingExSkill, AnnihilatorManifestation, ArcaneImpossibilityExSkill, CharacterSwitcher +14 more |
-| `static ParticleSystem Sparks(Vector3 position, Color color, int count = 14, float speed = 5, float lifetime = 0.4, float size = 0.12)` | AbsoluteContainmentExSkill, AllOrNothingExSkill, AnnihilatorManifestation, ArcaneImpossibilityExSkill, CharacterSwitcher +11 more |
+| `static Material Material` | PowerUpPickup, VfxBeam, VfxGhost, VfxRing |
+| `static TMP_FontAsset Font` | EnergyRecoveryPopupUI, InfoPopupUI, PowerUpPickup, VfxText |
+| `static int SortingLayerId` | PlayAreaCameraFit, PowerUpPickup, VfxBeam, VfxRing, VfxText |
+| `static Color WithAlpha(Color c, float a)` | AbsoluteContainmentExSkill, AllOrNothingExSkill, AnnihilatorManifestation, ArcaneImpossibilityExSkill, CharacterSwitcher +16 more |
+| `static ParticleSystem Sparks(Vector3 position, Color color, int count = 14, float speed = 5, float lifetime = 0.4, float size = 0.12)` | AbsoluteContainmentExSkill, AllOrNothingExSkill, AnnihilatorManifestation, ArcaneImpossibilityExSkill, CharacterSwitcher +12 more |
 | `static VfxBeam Beam(Transform from, Transform to, Color color, float width, float duration, float jitter = 0.15)` | SignalOverloadExSkill |
 | `static VfxBeam Beam(Vector3 from, Vector3 to, Color color, float width, float duration, float jitter = 0.15)` | ArcaneImpossibilityExSkill, PerfectAnnotationExSkill, SignalOverloadExSkill, TotalWarfareExSkill |
-| `static VfxRing Aura(Transform follow, Color color, float radius, float width, float duration = -1, float pulse = 0.06, int points = 0, int step = 1, float rotationSpeed = 0)` | AbsoluteContainmentExSkill, AllOrNothingExSkill, AnnihilatorManifestation, EmergencyRegulationExSkill, FairExchangeExSkill +6 more |
+| `static VfxRing Aura(Transform follow, Color color, float radius, float width, float duration = -1, float pulse = 0.06, int points = 0, int step = 1, float rotationSpeed = 0)` | AbsoluteContainmentExSkill, AllOrNothingExSkill, AnnihilatorManifestation, EmergencyRegulationExSkill, FairExchangeExSkill +8 more |
 | `static VfxRing Marker(Health target, Color color, float duration, int points = 4, int step = 1, float rotationSpeed = 90)` | ArcaneImpossibilityExSkill, PerfectAnnotationExSkill, SignalOverloadExSkill, TotalWarfareExSkill |
-| `static VfxRing Ring(Vector3 position, Color color, float fromRadius, float toRadius, float duration, float width, int points = 0, int step = 1, float rotationSpeed = 0)` | AbsoluteContainmentExSkill, AllOrNothingExSkill, AnnihilatorManifestation, ArcaneImpossibilityExSkill, CharacterSwitcher +11 more |
+| `static VfxRing Ring(Vector3 position, Color color, float fromRadius, float toRadius, float duration, float width, int points = 0, int step = 1, float rotationSpeed = 0)` | AbsoluteContainmentExSkill, AllOrNothingExSkill, AnnihilatorManifestation, ArcaneImpossibilityExSkill, CharacterSwitcher +12 more |
 | `static VfxText Label(Transform follow, Vector3 offset, string text, Color color, float size = 3.5)` | AllOrNothingExSkill, AnnihilatorManifestation, FairExchangeExSkill, RecursiveOptimizationExSkill, TotalWarfareExSkill +2 more |
-| `static VfxText Text(Vector3 position, string text, Color color, float size = 5, float duration = 0.9, float rise = 0.8)` | AbsoluteContainmentExSkill, AllOrNothingExSkill, AnnihilatorManifestation, ExSkill, ExSkillController +5 more |
-| `static float GetVisualRadius(Transform root)` | AllOrNothingExSkill, CharacterSwitcher, EmergencyRegulationExSkill, ExSkillController, FairExchangeExSkill +7 more |
+| `static VfxText Text(Vector3 position, string text, Color color, float size = 5, float duration = 0.9, float rise = 0.8)` | AbsoluteContainmentExSkill, AllOrNothingExSkill, AnnihilatorManifestation, ExSkill, ExSkillController +6 more |
+| `static float GetVisualRadius(Transform root)` | AllOrNothingExSkill, CharacterSwitcher, EmergencyRegulationExSkill, ExSkillController, FairExchangeExSkill +9 more |
 | `static void Activation(Character owner, string skillName, Color color)` | ExSkillController, FairExchangeExSkill |
 | `static void Explosion(Vector3 position, Color color, float radius, bool withFeel = true)` | ArcaneImpossibilityExSkill, FairExchangeExSkill, SignalOverloadExSkill, TotalWarfareExSkill |
 | `static void Ghost(Transform root, Color tint, float duration = 0.35, float scaleTo = 1.5)` | AnnihilatorManifestation, CharacterSwitcher, FairExchangeExSkill, SwitchRewards, UnknownOutcomeExSkill |
@@ -2008,7 +2080,7 @@ _Scene/prefab component: no members called by other classes._
 | `void ConfigureAura(Color c, float radius, float lineWidth, float time, float pulseAmount)` | SkillVFX |
 | `void ConfigureBurst(Color c, float fromRadius, float toRadius, float time, float lineWidth)` | SkillVFX |
 | `void SetShape(int pointCount, int starStep, float rotationDegreesPerSecond)` | SkillVFX |
-| `void Stop(float fadeDuration = 0.2)` | AbsoluteContainmentExSkill, AllOrNothingExSkill, AnnihilatorManifestation, ArcaneImpossibilityExSkill, EmergencyRegulationExSkill +9 more |
+| `void Stop(float fadeDuration = 0.2)` | AbsoluteContainmentExSkill, AllOrNothingExSkill, AnnihilatorManifestation, ArcaneImpossibilityExSkill, EmergencyRegulationExSkill +11 more |
 | `void StopWhenDead(Health health)` | SkillVFX |
 
 ### `Game/03_Gameplay/Feel/VfxBeam.cs`

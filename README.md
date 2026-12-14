@@ -32,6 +32,8 @@ Concept Wars is a vertical bullet-hell shooter set in the Concept World, where i
 - 12 Concept Spirits across six roles, each with a signature EX Skill, plus the screen-wiping Annihilator
 - Story mode with a prologue and 14 chapters across ten areas
 - 30+ stages with a boss every third stage, and Sweep for cleared stages
+- ATK Up, DEF Up and Heal power-ups dropped by defeated enemies
+- Battle history with damage per character for your last 20 battles (Tab mid-battle, or from Stage Select)
 - Gacha recruitment, character upgrades, and daily, weekly and monthly objectives
 - Email login with cloud saves, so progress follows you across devices
 
@@ -58,7 +60,7 @@ Assets/_Game/
 payments/worker/    — Cloudflare Worker: email login, cloud saves, Midtrans payments
 ```
 
-See [`ARCHITECTURE.md`](./ARCHITECTURE.md) for base classes, naming conventions and design decisions, and [`Modules.md`](./Modules.md) for every module and the public functions other systems use.
+See [`ARCHITECTURE.md`](./ARCHITECTURE.md) for base classes, naming conventions and design decisions, and [`Modules.md`](./Modules.md) for every module and the public functions other systems use. The battle history and power-up features have their own technical guide: [`docs/technical/Concept-Wars-Battle-Features-Technical-Guide.pdf`](./docs/technical/Concept-Wars-Battle-Features-Technical-Guide.pdf).
 
 ---
 

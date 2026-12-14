@@ -31,12 +31,16 @@ MonoBehaviour:
   battleToasts: []
   bossIntroToasts:
   - time: 0.5
+    trigger: 0
+    notBefore: 0
     speaker: {fileID: 11400000, guid: d1990186088358f7cadaff080739aeb2, type: 2}
     speakerName: 
     text: Impossible? That word only applies to you, little King.
     duration: 5
   energyCost: 10
+  expReward: 0
   timeLimitSeconds: 300
   levelMusic: {fileID: 11400000, guid: 1f17b27403c9cfc3cb22aab4c2e3ca94, type: 2}
+  bossMusic: {fileID: 11400000, guid: 42da39be77857d87fa7bb2ba981b9d70, type: 2}
   enemyStatMultiplier: 1.8
   enemyTint: {r: 0.98, g: 0.245, b: 0.47804892, a: 1}
