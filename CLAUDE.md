@@ -50,7 +50,7 @@ Rules that keep the user's work safe:
 
 **Power-ups (`03_Gameplay/PowerUp`).**
 
-- `PowerUpDropper` (needs `PowerUpBuffs`) listens to `EnemyLifecycle.OnAnyEnemyDied`: minions drop at `dropChance` (cooldown, field cap), bosses always drop a set; heal weight doubles when the field character is hurt. Off in story battles (`dropInStoryBattles`).
+- `PowerUpDropper` (needs `PowerUpBuffs`) listens to `EnemyLifecycle.OnAnyEnemyDied`: only minions drop, at `dropChance` 0.35 with a guarantee after `guaranteeAfter` (3) dry deaths in a row (stages have just 6-11 minions; cooldown, field cap); bosses never drop, since their death ends the battle; heal weight doubles when the field character is hurt. Off in story battles (`dropInStoryBattles`).
 - `PowerUpPickup` is procedural (no prefab), collected by distance to `CharacterSwitcher.ActiveCharacter`, so no physics layers are involved.
 - `PowerUpBuffs` applies ATK/DEF to the whole party through `Character.SetAttackModifier`/`SetDefenseModifier` with its own source keys (re-pickup refreshes, no stacking); Heal favours the field character. Everything clears on `OnBattleFinished`.
 - Tunables are Inspector defaults on components added at runtime, so change them in code (or add the components to the `GameplayManager` object in `05_GameplayScene`; `Awake` reuses existing ones).
