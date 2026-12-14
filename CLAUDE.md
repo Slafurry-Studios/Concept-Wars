@@ -102,6 +102,7 @@ Rules that keep the user's work safe:
   - Rarity colours: `RarityStyle`.
   - Speaker portraits use `CharacterData.CharacterPortrait` (`_0`); icons use `Icon` (`_1`).
 - **Placeholders:** many scene placeholder Images ship with alpha 0 or the Sliced type. Code that assigns a sprite at runtime should also set `color = white`, the `Simple` type and `preserveAspect`.
+- **Runtime-built UI sprites:** `RuntimeUIKit` only finds sprites already loaded in the scene. For others (for example the EXP-bar slider sprites, used by the battle history damage bars) add a field to `RuntimeUISkin` (`Resources/RuntimeUISkin.asset`) and read it through `RuntimeUISkin.Instance`.
 - **Filled images:** an `Image` of type Filled needs a sprite, or it ignores `fillAmount`. Use `02_Art/UI/Icons/Fill_White.png`, not the hollow `9Slice` sprite.
 - **Speaker toasts and highlights:** use `StorySystem.Instance.Toasts.Show/PlaySequence(StoryToastLine…)`. Highlight a UI element with `UIAttentionPulse.Attach` (an overlay glow, so it never fights `UIHoverScale`).
 - **Asset scripts:** when regenerating assets from a script, `EditorUtility.CopySerialized` onto an existing asset also copies `m_Name`. Restore `name` from the file name afterwards.

@@ -24,14 +24,12 @@ public class BattleHistoryUI : MonoBehaviour
     private const float TableTop = 128f;
     private const float TableHeight = 300f;
 
-    private static readonly Color Gold = new Color(1f, 0.83f, 0.28f);
     private static readonly Color Red = new Color(1f, 0.35f, 0.43f);
     private static readonly Color Green = new Color(0.42f, 1f, 0.54f);
     // Tints for the 9Slice_0 frame (dark fill + cyan edge): rows, MVP row and the damage bar track.
     // (Tinting only darkens, so a cyan edge can't turn gold: the MVP row is the bright one instead.)
     private static readonly Color RowTint = new Color(0.62f, 0.8f, 0.86f);
     private static readonly Color MvpTint = Color.white;
-    private static readonly Color BarTrackTint = new Color(0.75f, 0.9f, 0.95f);
 
     public static BattleHistoryUI Open { get; private set; }
 
@@ -274,26 +272,35 @@ public class BattleHistoryUI : MonoBehaviour
         // Damage bar (relative to the top damage dealer) + number and share.
         const float barX = -40f;
         const float barWidth = 170f;
-        const float barHeight = 16f;
-        const float barPpu = 3f;                      // 9Slice borders (26 + 19 px) / 3 fit a 16 px bar
-        const float barInset = 3f;                    // keeps the fill inside the frame's edge lines
-        Image barBack = RuntimeUIKit.NewImage("BarBack", row, BarTrackTint, frame, barPpu);
+        // Same slider sprites as the player EXP bar (track + horizontally filled bar).
+        const float barHeight = 14f;
+        RuntimeUISkin skin = RuntimeUISkin.Instance;
+
+        Image barBack = RuntimeUIKit.NewImage("BarBack", row, Color.white, null);
         RectTransform bb = barBack.rectTransform;
         bb.pivot = new Vector2(0f, 0.5f);
         bb.sizeDelta = new Vector2(barWidth, barHeight);
         bb.anchoredPosition = new Vector2(barX, -12f);
 
-        // Fill sits inside the 9Slice track (the frame's own centre is dark, so it can't be the fill).
-        Image bar = RuntimeUIKit.NewImage("Bar", bb, mvp ? Gold : RuntimeUIKit.Cyan, null);
-        RectTransform br = bar.rectTransform;
-        float inner = barWidth - barInset * 2f;
-        float fill = Mathf.Clamp01(barFill);
-        bar.enabled = fill > 0f;
-        br.anchorMin = new Vector2(0f, 0f);
-        br.anchorMax = new Vector2(0f, 1f);
-        br.pivot = new Vector2(0f, 0.5f);
-        br.offsetMin = new Vector2(barInset, barInset);
-        br.offsetMax = new Vector2(barInset + Mathf.Max(2f, inner * fill), -barInset);
+        Image bar = RuntimeUIKit.NewImage("Bar", bb, Color.white, null);
+        RuntimeUIKit.Stretch(bar.rectTransform);
+
+        if (skin != null && skin.SliderBackground != null && skin.SliderFill != null)
+        {
+            barBack.sprite = skin.SliderBackground;
+            barBack.type = Image.Type.Simple;
+            bar.sprite = skin.SliderFill;
+        }
+        else
+        {
+            barBack.color = new Color(1f, 1f, 1f, 0.08f);   // skin asset missing: plain bar
+            bar.color = RuntimeUIKit.Cyan;
+        }
+
+        bar.type = Image.Type.Filled;
+        bar.fillMethod = Image.FillMethod.Horizontal;
+        bar.fillOrigin = (int)Image.OriginHorizontal.Left;
+        bar.fillAmount = Mathf.Clamp01(barFill);
 
         Cell(row, $"{stat.damageDealt:N0}", barX, barWidth, 10f, 22f, Color.white, TextAlignmentOptions.Left);
         Cell(row, $"{share * 100f:0.#}%", barX + barWidth + 4f, 52f, -12f, 15f, RuntimeUIKit.SubtleText, TextAlignmentOptions.Left);
